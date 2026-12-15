@@ -126,7 +126,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,label.drop:focus
 .sect-h h2{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}
 .list{display:grid;gap:18px;grid-template-columns:1fr}
 @media(min-width:540px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:880px){.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.list .qz strong{font-size:clamp(17px,1.45vw,21px)}}
+@media(min-width:880px){.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+#quizSect{max-width:none;padding-inline:max(16px,3vw)}
+.qz .part{align-self:flex-start;margin-top:-4px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:15px;color:var(--deep);background:var(--pc,var(--sky))}
+@media(min-width:880px){#quizSect .list .qz strong{font-size:clamp(19px,1.7vw,28px)}}
+
 .qz{--mx:50%;--my:50%;position:relative;overflow:hidden;background:linear-gradient(165deg,#14406f,#0e2f55);border:1px solid rgba(143,211,255,.14);border-radius:24px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:14px;min-height:220px;box-shadow:0 8px 0 rgba(4,18,34,.85);transform:perspective(800px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s var(--ease),box-shadow .2s;opacity:0;animation:cardIn .7s var(--spring) forwards;animation-delay:calc(var(--i,0) * 70ms + .15s)}
 @keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1}}
 .qz::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(143,211,255,.18),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -464,7 +468,9 @@ function home(){
   const C=['#8fd3ff','#ff5c8a','#3ddc97','#ffc857'];
   const ini=t=>(t.match(/[A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі0-9]+/g)||['Q']).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   const qs=allQuizzes().filter(q=>q.id!=='local');
-  const cards=qs.map((q,k)=>`<button class="qz" style="--i:${k+1}" data-q="${esc(q.id)}"><span class="ico" style="background:${C[k%4]}">${esc(ini(q.title))}</span><strong>${esc(q.title)}</strong><span class="meta"><span class="chip">${q.n} сұрақ</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>`);
+  const ttl=(t,c)=>{const m=t.match(/^(.*?)\s+[–-]\s+(.+)$/);const nb=x=>esc(x).replace(/-/g,'\u2011');
+    return m?`<strong>${nb(m[1])}</strong><span class="part" style="--pc:${c}">${esc(m[2])}</span>`:`<strong>${nb(t)}</strong>`};
+  const cards=qs.map((q,k)=>`<button class="qz" style="--i:${k+1}" data-q="${esc(q.id)}"><span class="ico" style="background:${C[k%4]}">${esc(ini(q.title))}</span>${ttl(q.title,C[k%4])}<span class="meta"><span class="chip">${q.n} сұрақ</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>`);
   if(canEdit)cards.unshift(`<button class="qz new" id="newQuiz"><span class="ico">+</span>Жаңа квиз қосу<span class="small">Word, Excel немесе мәтін</span></button>`);
   const real=qs.filter(q=>q.id!=='all');
   countUp($('kQ'),real.length);countUp($('kN'),real.reduce((n,q)=>n+q.n,0));
