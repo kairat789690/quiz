@@ -1,3 +1,15 @@
+<question>What is a benefit of representing states as separate objects?
+<variantright>State-specific behavior can be localized in state classes
+<variant>All state transitions become impossible
+<variant>The context no longer needs any state
+<variant>Every state must share identical behavior
+
+<question>What does Command encapsulate as an object?
+<variant>A network address
+<variantright>A request to perform an operation
+<variant>A collection of unrelated interfaces
+<variant>A hierarchy of files
+
 <question>What operation allows a subject to register an Observer?
 <variant>Instantiate a facade
 <variant>Override a constructor
@@ -352,18 +364,6 @@
 <variantright>Changes in one module frequently require changes in another
 <variant>All interfaces become unnecessary
 
-<question>Which example violates Liskov Substitution?
-<variant>A subtype implements an abstract operation correctly
-<variant>A subtype preserves the superclass contract
-<variant>A subtype adds a compatible helper method
-<variantright>A subtype rejects valid inputs accepted by its supertype
-
-<question>What defines an abstract data type?
-<variant>An uninitialized variable
-<variant>Any type created by a developer
-<variant>A class that must be abstract
-<variantright>A set of values and operations specified independently of implementation
-
 <question>Which UML diagram is particularly useful for representing static class structure in the logical view?
 <variantright>Class diagram
 <variant>Deployment diagram
@@ -466,12 +466,6 @@
 <variant>Elimination of network failures
 <variant>Mandatory single-process execution
 
-<question>Which quality attribute measures the proportion of time a system is operational?
-<variant>Usability
-<variant>Modifiability
-<variantright>Availability
-<variant>Interoperability
-
 <question>Which quality attribute concerns the ease of modifying software?
 <variant>Availability
 <variant>Confidentiality
@@ -501,13 +495,6 @@
 <variant>Pure shared-memory architecture
 <variantright>Client-server architecture
 <variant>Single local procedure
-
-<question>Consider the two statements. Choose the one correct option. JSON is a markup language
-2. JSON can easily be converted into a JavaScript object
-<variant>Neither statement is correct
-<variant>Both statements are correct
-<variantright>Only the second statement is correct
-<variant>Only the first statement is correct
 
 <question>Which HTTP method requests response metadata without transferring the response content?
 <variant>PATCH
@@ -743,23 +730,11 @@
 <variant>User interface colors
 <variant>Physical processor specifications
 
-<question>What does the types section of a WSDL 2.0 document define?
-<variant>Physical endpoint addresses
-<variant>Transport protocol selection
-<variant>Business workflow execution order
-<variantright>Data type definitions used by messages
-
 <question>Which UDDI structure groups information about a particular service offered by a business?
 <variant>SOAP Body
 <variant>businessEntity
 <variantright>businessService
 <variant>HTTP status line
-
-<question>Which UDDI structure can reference a technical specification such as a WSDL description?
-<variant>businessEntity
-<variantright>tModel
-<variant>HTML element
-<variant>businessService
 
 <question>What is service orchestration?
 <variant>Assigning every service the same IP address

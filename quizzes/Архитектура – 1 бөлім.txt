@@ -1148,23 +1148,11 @@ End users are stakeholders in the architecture
 <variant>WS-Description
 <variant>SOAP
 
-<question>Which section of WSDL 2.0 contains concrete information like physical ports and mapping interfaces to endpoints?
-<variant>portTypes
-<variantright>services
-<variant>bindings
-<variant>interfaces
-
 <question>What does the types section of a WSDL 2.0 document allow developers to do?
 <variantright>Define abstract data types
 <variant>Specify document-style or RPC-style interaction
 <variant>Specify which communications protocol is used (HTTP, SMTP…)
 <variant>Specifies the type of interaction (request-response, solicit-response…)
-
-<question>Which aspects of web services does UDDI allow you to implement? Choose the two correct answers.
-<variant>invocation
-<variantright>publication
-<variantright>discovery
-<variant>composition
 
 <question>In which section of a UDDI description will you find information like the category of business and service?
 <variantright>yellow pages
@@ -1307,15 +1295,3 @@ End users are stakeholders in the architecture
 <variant>A single instance must be globally accessible
 <variant>An object must be copied
 <variant>Every subscriber must receive the same notification
-
-<question>What is a benefit of representing states as separate objects?
-<variantright>State-specific behavior can be localized in state classes
-<variant>All state transitions become impossible
-<variant>The context no longer needs any state
-<variant>Every state must share identical behavior
-
-<question>What does Command encapsulate as an object?
-<variant>A network address
-<variantright>A request to perform an operation
-<variant>A collection of unrelated interfaces
-<variant>A hierarchy of files
