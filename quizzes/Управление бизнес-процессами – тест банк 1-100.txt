@@ -89,6 +89,37 @@
 <variant>a business problem is posed
 <variant>all processes are automated
 
+<question>In the Process redesign phase of the Business Process Management lifecycle …
+<variant>a current state of each of the relevant processes is documented
+<variantright>the changes that would help to address the issues are identified
+<variant>issues associated with the as-is process are identified, documented
+<variant>all processes are automated
+
+<question>The Process implementation phase of the Business Process Management lifecycle …
+<variant>a current state of each of the relevant processes is documented
+<variant>issues associated with the as-is process are identified, documented
+<variantright>covers automation
+<variant>a business problem is posed
+
+<question>In the Process monitoring phase of the Business Process Management lifecycle …
+<variant>issues associated with the as-is process are identified, documented
+<variantright>relevant data are collected and analyzed
+<variant>a current state of each of the relevant processes is documented
+<variant>all processes are automated
+
+<question>IDEF0 is a methodology of …
+<variant>structural analysis and design
+<variantright>functional modeling
+<variant>workflow modeling
+<variant>data descriptions
+<variant>object oriented
+
+<question>IDEF1 is a methodology of …
+<variantright>information modeling
+<variant>functional modeling
+<variant>workflow simulations
+<variant>data descriptions
+
 <question>IDEF4 is a methodology of …
 <variant>structural analysis and design
 <variant>functional modeling
