@@ -636,3 +636,75 @@
 <variant>observation
 <variant>process mining
 <variant>brainstorming
+
+<question>A disadvantage of observation as a discovery technique is that …
+<variant>documents may be outdated or incomplete
+<variant>it requires integration with IT systems
+<variant>questions may be misinterpreted
+<variantright>employees may change their behaviour while being watched
+
+<question>Process mining is …
+<variant>a collaborative session where stakeholders map out the process together
+<variantright>the use of specialized software to extract process data from system logs
+<variant>a structured survey distributed to employees
+<variant>a review of the organizational chart
+
+<question>SIPOC stands for …
+<variantright>Suppliers, Inputs, Process, Outputs, Customers
+<variant>Strategy, Inputs, Performance, Operations, Control
+<variant>Suppliers, Issues, Process, Owners, Costs
+<variant>Sequence, Inputs, Pools, Outputs, Cases
+
+<question>The lead time of an order is 37 minutes, of which 22 minutes add value. The process cycle efficiency (PCE) is about …
+<variant>22%
+<variant>37%
+<variantright>59%
+<variant>168%
+
+<question>Which of the following is NOT a criterion for identifying key processes?
+<variant>Strategic importance
+<variant>Impact on customers
+<variant>Cost and resources
+<variantright>Number of lanes in the BPMN model
+
+<question>A step is value-adding (VA) if …
+<variant>it is required to comply with regulations
+<variantright>the customer is willing to pay for it
+<variant>it reduces the risk of losses for the business
+<variant>it is a handover between two participants
+
+<question>In the order-to-cash process, "Issue invoice" is a … step.
+<variant>value-adding
+<variant>non-value-adding
+<variantright>business value-adding
+<variant>waste
+
+<question>Which of the following steps is non-value-adding (NVA)?
+<variantright>Forward the purchase order to the warehouse
+<variant>Deliver products
+<variant>Confirm delivery date
+<variant>Check customer's credit suitability
+
+<question>In a Pareto chart the bars are …
+<variant>sorted alphabetically by the name of the issue
+<variant>sorted in the order in which the issues were found
+<variant>all of the same height
+<variantright>sorted in descending order of impact, with a line of the cumulative percentage
+
+<question>The cause-effect diagram is also known as the … diagram.
+<variant>Pareto
+<variantright>Ishikawa (fishbone)
+<variant>Gantt
+<variant>SIPOC
+
+<question>Which of the following is NOT one of the Six Ms of the cause-effect diagram?
+<variant>Machine
+<variant>Method
+<variantright>Money
+<variant>Milieu
+
+<question>Too many unfinished tasks or items waiting to be processed is the waste called …
+<variantright>inventory
+<variant>motion
+<variant>over-processing
+<variant>transportation

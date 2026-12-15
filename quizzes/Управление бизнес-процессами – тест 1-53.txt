@@ -245,8 +245,8 @@
 <variant>Gantt
 
 <question>In IDEF0, the single block of the context (top-level) diagram is numbered …
-<variant>A0
-<variantright>A-0
+<variantright>A0
+<variant>A-0
 <variant>A1
 <variant>0
 
