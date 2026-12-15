@@ -678,33 +678,3 @@
 <variant>non-value-adding
 <variantright>business value-adding
 <variant>waste
-
-<question>Which of the following steps is non-value-adding (NVA)?
-<variantright>Forward the purchase order to the warehouse
-<variant>Deliver products
-<variant>Confirm delivery date
-<variant>Check customer's credit suitability
-
-<question>In a Pareto chart the bars are …
-<variant>sorted alphabetically by the name of the issue
-<variant>sorted in the order in which the issues were found
-<variant>all of the same height
-<variantright>sorted in descending order of impact, with a line of the cumulative percentage
-
-<question>The cause-effect diagram is also known as the … diagram.
-<variant>Pareto
-<variantright>Ishikawa (fishbone)
-<variant>Gantt
-<variant>SIPOC
-
-<question>Which of the following is NOT one of the Six Ms of the cause-effect diagram?
-<variant>Machine
-<variant>Method
-<variantright>Money
-<variant>Milieu
-
-<question>Too many unfinished tasks or items waiting to be processed is the waste called …
-<variantright>inventory
-<variant>motion
-<variant>over-processing
-<variant>transportation
