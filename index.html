@@ -818,7 +818,7 @@ addEventListener('hashchange',()=>{want=(location.hash.match(/^#q-([A-Za-z0-9-]+
 fetch('questions.json').then(r=>r.json()).then(d=>{
   builtIn=d.map(s=>({id:s.id,title:s.name,n:s.qs.length,qs:s.qs}));
   const all=builtIn.flatMap(s=>s.qs);
-  builtIn.push({id:'all',title:'Екеуі бірге',n:all.length,qs:all});
+  if(builtIn.length>1)builtIn.push({id:'all',title:'Екеуі бірге',n:all.length,qs:all});
   if(!route()&&$('play').hidden&&$('create').hidden)home();
 }).catch(()=>home());
 

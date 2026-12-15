@@ -1,0 +1,1296 @@
+<question>What operation allows a subject to register an Observer?
+<variant>Instantiate a facade
+<variant>Override a constructor
+<variant>Serialize a command
+<variantright>Subscribe or attach
+
+<question>In Mediator, how should colleague objects coordinate with one another?
+<variantright>Through the mediator rather than direct many-to-many dependencies
+<variant>Through a shared superclass constructor only
+<variant>Through a single global primitive variable
+<variant>Through independent file copies
+
+<question>Which statement expresses the Open/Closed Principle?
+<variant>Closed for both extension and modification
+<variant>Open for modification, closed for extension
+<variantright>Open for extension, closed for modification
+<variant>Open only for maintenance
+
+<question>Which design technique allows a client to receive an abstraction implementation from outside?
+<variant>Data duplication
+<variantright>Dependency injection
+<variant>Method overloading
+<variant>Static binding only
+
+<question>What is a message chain in object-oriented code?
+<variant>A class with no methods
+<variant>A loop over primitive values
+<variantright>A sequence of calls that navigates through several objects
+<variant>A single local variable assignment
+
+<question>What distinguishes an object from its class?
+<variantright>An object is an instance of the class
+<variant>An object cannot have state
+<variant>A class is an instance of an object
+<variant>An object defines all classes
+
+<question>Which creational pattern produces families of related objects without specifying concrete classes?
+<variant>Proxy
+<variant>Observer
+<variant>Factory Method
+<variantright>Abstract Factory
+
+<question>Which pattern builds a complex object step by step?
+<variant>Mediator
+<variantright>Builder
+<variant>Decorator
+<variant>Observer
+
+<question>A client expects a Payment interface but a third-party library exposes an incompatible interface. Which pattern fits?
+<variant>Decorator
+<variant>Proxy
+<variant>Facade
+<variantright>Adapter
+
+<question>What is the defining purpose of a Proxy?
+<variant>Compose a tree of objects
+<variant>Convert an incompatible interface
+<variant>Define an algorithm skeleton
+<variantright>Control access to another object
+
+<question>In Chain of Responsibility, what happens when a handler cannot handle a request?
+<variantright>It can forward the request to the next handler
+<variant>It always deletes the request
+<variant>It changes the request into a class
+<variant>It must create a Singleton
+
+<question>In Template Method, where is the invariant sequence of algorithm steps defined?
+<variant>In the database schema
+<variantright>In the superclass template method
+<variant>In the observer notification list
+<variant>In each unrelated client
+
+<question>Which feature is naturally supported by storing executed Command objects?
+<variant>Tree traversal only
+<variant>Automatic interface conversion
+<variantright>Undo history
+<variant>Class inheritance
+
+<question>In the State pattern, what does the context delegate state-specific behavior to?
+<variant>A static database table
+<variant>An unrelated observer
+<variantright>The current state object
+<variant>A global factory only
+
+<question>In an observer-based MVC implementation, which component observes model changes to refresh the display?
+<variant>Controller
+<variantright>View
+<variant>Deployment node
+<variant>Database driver
+
+<question>A stable class needs a new behavior without changing its existing implementation. Which approach supports OCP?
+<variantright>Add an implementation of an existing extension interface
+<variant>Rewrite every existing method
+<variant>Duplicate the entire application
+<variant>Remove all abstractions
+
+<question>Under Dependency Inversion, what should both high-level and low-level modules depend on?
+<variant>Concrete low-level modules only
+<variant>Global variables
+<variantright>Abstractions
+<variant>User interface widgets
+
+<question>A search algorithm must be interchangeable at runtime. Which pattern directly supports this?
+<variant>Composite
+<variant>Facade
+<variant>Singleton
+<variantright>Strategy
+
+<question>What does the Single Responsibility Principle mean?
+<variantright>A module should have one reason to change
+<variant>A module must contain only one method
+<variant>A module must have no dependencies
+<variant>A module must be a Singleton
+
+<question>A printer-only device is forced to implement scan and fax methods. Which principle is violated?
+<variantright>Interface Segregation Principle
+<variant>Law of Demeter
+<variant>Don't Repeat Yourself
+<variant>Open/Closed Principle
+
+<question>Which Java declaration defines an interface named Payment?
+<variant>class interface Payment {}
+<variant>implements Payment {}
+<variantright>interface Payment {}
+<variant>new interface Payment {}
+
+<question>Which Java keyword prevents a class from being subclassed?
+<variant>private
+<variantright>final
+<variant>static
+<variant>volatile
+
+<question>Which quality makes a design easier to change and repair over time?
+<variant>Code duplication
+<variantright>Maintainability
+<variant>Uncontrolled dependencies
+<variant>Tight coupling
+
+<question>Which pair describes two levels of software design?
+<variant>Testing and monitoring
+<variant>Coding and billing
+<variantright>Conceptual design and technical design
+<variant>Compilation and deployment
+
+<question>Which artifact can illustrate a proposed user interface before implementation?
+<variant>Runtime stack trace
+<variant>Executable binary
+<variant>Compiled bytecode
+<variantright>Mockup
+
+<question>Which requirement is non-functional?
+<variantright>The system must respond within two seconds under specified load
+<variant>The user can add an item to a cart
+<variant>The user can reset a password
+<variant>The administrator can create an account
+
+<question>Which classification is used in boundary-control-entity modeling?
+<variant>Class, package, artifact
+<variant>Client, server, network
+<variant>Pipe, filter, event
+<variantright>Boundary, control, entity
+
+<question>Which object category handles interactions with external actors in boundary-control-entity modeling?
+<variant>Control
+<variant>Entity
+<variantright>Boundary
+<variant>Repository
+
+<question>A Professor class sends requests to a Course object. On a CRC card for Professor, where is Course recorded?
+<variant>Responsibilities
+<variantright>Collaborators
+<variant>Risk
+<variant>Class name
+
+<question>What does the class name on a CRC card identify?
+<variantright>The class whose responsibilities and collaborators are being modeled
+<variant>The current user account
+<variant>The deployment environment
+<variant>The project deadline
+
+<question>What is a design tradeoff?
+<variant>A compiled artifact
+<variantright>A decision balancing competing design goals
+<variant>A mandatory inheritance relationship
+<variant>A syntax error
+
+<question>Which OOP mechanism allows a call through a common interface to execute different implementations?
+<variantright>Polymorphism
+<variant>Marshalling
+<variant>Deployment
+<variant>Polling
+
+<question>Which Java keyword declares that a class implements an interface?
+<variant>extends
+<variant>interfaceof
+<variantright>implements
+<variant>inherits
+
+<question>Which form of dependency exposes a module to another module's internal data representation?
+<variantright>Content coupling
+<variant>Independent deployment
+<variant>High cohesion
+<variant>No coupling
+
+<question>Which Java access modifier restricts a field to its declaring class in ordinary class-level access?
+<variantright>private
+<variant>abstract
+<variant>static
+<variant>public
+
+<question>Which practice helps maintain conceptual integrity across a team?
+<variantright>Agree on consistent architectural conventions
+<variant>Use unrelated conventions in every module
+<variant>Avoid communication between developers
+<variant>Remove architectural documentation
+
+<question>What does information hiding aim to conceal?
+<variant>All requirements
+<variantright>Implementation decisions likely to change
+<variant>Every class name
+<variant>All public contracts
+
+<question>What can model checking be applied to before implementation?
+<variantright>A formal model of the system
+<variant>Only user feedback
+<variant>Only a source code comment
+<variant>Only a deployed executable
+
+<question>What does a model checker systematically explore?
+<variant>Only the source file names
+<variant>Only the project budget
+<variantright>The states or behaviors of a formal model
+<variant>Only user interface colors
+
+<question>What does a counterexample returned by a model checker typically show?
+<variantright>An execution or state sequence that violates a specified property
+<variant>A user interface mockup
+<variant>A list of source file names
+<variant>A proof that all properties hold
+
+<question>Two processes each hold a resource and wait indefinitely for the resource held by the other. What is this?
+<variant>Load balancing
+<variantright>Deadlock
+<variant>Caching
+<variant>Polymorphism
+
+<question>Which inheritance choice is poor design?
+<variant>Implementing a superclass contract
+<variant>Specializing a valid superclass abstraction
+<variantright>Subclassing an unrelated class solely to reuse its methods
+<variant>Overriding a method while preserving its contract
+
+<question>A class exposes a deposit operation but hides the balance field. Which design principle is illustrated?
+<variant>Generalization
+<variant>Decomposition
+<variant>Replication
+<variantright>Encapsulation
+
+<question>Which Java keyword declares a subclass of an existing class?
+<variantright>extends
+<variant>inherits
+<variant>instanceof
+<variant>implements
+
+<question>How is an abstract operation conventionally shown in a UML class diagram?
+<variant>Its name starts with a plus sign only
+<variant>Its name is always underlined
+<variantright>Its name is italicized or marked {abstract}
+<variant>Its name is enclosed in a filled diamond
+
+<question>In a UML model, a chair exclusively owns its legs as parts with dependent lifetimes. Which relationship fits?
+<variant>Dependency
+<variantright>Composition
+<variant>Realization
+<variant>Generalization
+
+<question>What does CRC stand for?
+<variant>Class, Relationship, Composition
+<variantright>Class, Responsibility, Collaborator
+<variant>Component, Resource, Controller
+<variant>Control, Request, Client
+
+<question>What does a responsibility on a CRC card describe?
+<variant>The physical server location
+<variant>The programming language version
+<variantright>What the class knows or does
+<variant>The deployment artifact size
+
+<question>Which UML visibility symbol represents a public member?
+<variant>~
+<variant>#
+<variantright>+
+<variant>-
+
+<question>How can a team use CRC cards to validate a proposed design?
+<variant>Compile the cards into bytecode
+<variant>Measure network latency from the cards
+<variantright>Walk through a scenario and assign interactions to classes
+<variant>Replace all requirements with class names
+
+<question>In boundary-control-entity modeling, which object should coordinate a use case across boundary and entity objects?
+<variant>Deployment node
+<variant>Entity object
+<variantright>Control object
+<variant>Boundary object
+
+<question>Which responsibility belongs to an entity object representing a bank account?
+<variant>Configure the network
+<variant>Render the login form
+<variantright>Maintain the account balance and enforce its invariants
+<variant>Route HTTP requests
+
+<question>Which class most clearly needs decomposition?
+<variant>A class representing a single currency amount
+<variant>A class representing a single address
+<variant>A class representing a single date
+<variantright>A class handling billing, authentication, reporting and email delivery
+
+<question>What does DRY encourage?
+<variantright>Maintain a single authoritative representation of knowledge
+<variant>Copy business rules into every module
+<variant>Avoid all reusable functions
+<variant>Use inheritance for every class
+
+<question>A Hiker can visit many Trails, and Trails exist independently. Which general UML relationship fits?
+<variant>Generalization
+<variantright>Association
+<variant>Composition
+<variant>Realization
+
+<question>A team groups players who can exist independently and move to another team. Which whole-part relationship fits?
+<variant>Generalization
+<variantright>Shared aggregation
+<variant>Realization
+<variant>Composition
+
+<question>Which UML symbol denotes composition at the whole end?
+<variant>Hollow triangle
+<variant>Hollow diamond
+<variant>Dashed arrow
+<variantright>Filled diamond
+
+<question>Which situation indicates low cohesion?
+<variantright>A class performs many unrelated responsibilities
+<variant>A module groups closely related operations
+<variant>A class has a focused purpose
+<variant>A class implements one well-defined responsibility
+
+<question>What is a likely consequence of tight coupling?
+<variant>Every module has high cohesion
+<variant>Modules can always be replaced independently
+<variantright>Changes in one module frequently require changes in another
+<variant>All interfaces become unnecessary
+
+<question>Which example violates Liskov Substitution?
+<variant>A subtype implements an abstract operation correctly
+<variant>A subtype preserves the superclass contract
+<variant>A subtype adds a compatible helper method
+<variantright>A subtype rejects valid inputs accepted by its supertype
+
+<question>What defines an abstract data type?
+<variant>An uninitialized variable
+<variant>Any type created by a developer
+<variant>A class that must be abstract
+<variantright>A set of values and operations specified independently of implementation
+
+<question>Which UML diagram is particularly useful for representing static class structure in the logical view?
+<variantright>Class diagram
+<variant>Deployment diagram
+<variant>Timing diagram
+<variant>Activity diagram
+
+<question>What is the role of scenarios in the 4+1 view model?
+<variant>Define programming syntax
+<variant>Replace all four views
+<variant>List only hardware devices
+<variantright>Illustrate and validate architectural views through representative use cases
+
+<question>Which pair represents common performance measures?
+<variantright>Latency and throughput
+<variant>Cohesion and coupling
+<variant>Usability and portability
+<variant>Confidentiality and integrity
+
+<question>Which practice helps detect departures from agreed architectural conventions?
+<variant>Avoiding team communication
+<variantright>Regular code reviews
+<variant>Independent undocumented changes
+<variant>Removing all interfaces
+
+<question>In ATAM, what is a risk?
+<variant>A deployed executable
+<variant>A source code naming convention
+<variant>A guaranteed successful scenario
+<variantright>An architectural decision that may prevent achievement of a quality attribute requirement
+
+<question>What does Conway's Law suggest?
+<variant>Co-located teams always produce tightly coupled components
+<variant>Software architecture determines processor speed
+<variantright>System designs tend to reflect organizational communication structures
+<variant>Every team must use microservices
+
+<question>A feature is required by every product in a software product line. How is it classified?
+<variant>Optional variation
+<variant>Runtime exception
+<variantright>Commonality
+<variant>Product-specific feature
+
+<question>Which diagram can represent concurrent workflows in the process view?
+<variant>Class diagram
+<variant>Package diagram
+<variant>Deployment diagram
+<variantright>Activity diagram
+
+<question>Which UML element represents a computational resource in a deployment diagram?
+<variant>Use case
+<variantright>Node
+<variant>Actor
+<variant>Decision node
+
+<question>Which UML relationship shows an artifact deployed onto a node?
+<variant>Composition
+<variant>Realization
+<variantright>Deployment
+<variant>Generalization
+
+<question>What is a benefit of main-program-and-subroutine architecture?
+<variant>It requires an event broker
+<variant>All procedures must be distributed
+<variantright>Reusable procedures can organize computational tasks
+<variant>It eliminates control flow
+
+<question>In conventional layered architecture, which direction do service dependencies typically follow?
+<variantright>Higher layers depend on lower layers
+<variant>Lower layers always depend on higher layers
+<variant>Every layer depends on every other layer
+<variant>Layers cannot communicate
+
+<question>What is a host in a client-server system?
+<variantright>A computing device or environment running networked software
+<variant>A design pattern
+<variant>An HTTP status code
+<variant>A UML activity
+
+<question>In pipe-and-filter architecture, what connects filters?
+<variant>Inheritance links
+<variant>CRC cards
+<variant>Global constructors
+<variantright>Pipes carrying data
+
+<question>What is the role of an event consumer?
+<variant>Compile all producers
+<variant>Prevent event generation
+<variant>Define every database table
+<variantright>Receive and process events
+
+<question>In MAPE-K, what does K represent?
+<variant>Kinematics
+<variant>Kernel
+<variantright>Knowledge
+<variant>Key exchange
+
+<question>What is a potential cost of distributing an application across multiple physical tiers?
+<variantright>Additional network communication overhead
+<variant>Removal of all interfaces
+<variant>Elimination of network failures
+<variant>Mandatory single-process execution
+
+<question>Which quality attribute measures the proportion of time a system is operational?
+<variant>Usability
+<variant>Modifiability
+<variantright>Availability
+<variant>Interoperability
+
+<question>Which quality attribute concerns the ease of modifying software?
+<variant>Availability
+<variant>Confidentiality
+<variantright>Modifiability
+<variant>Throughput
+
+<question>Which element of a quality attribute scenario specifies the measurable success criterion?
+<variantright>Response measure
+<variant>Artifact
+<variant>Source of stimulus
+<variant>Environment
+
+<question>In a software product line, what is a variation point?
+<variant>A mandatory identical feature
+<variantright>A place where products can differ in supported features or implementation
+<variant>A compilation error
+<variant>A deployment failure
+
+<question>A banking overview is generated from current account balances on each request. What kind of content is it?
+<variantright>Dynamic content
+<variant>Fixed static content
+<variant>A UML artifact
+<variant>Compiled machine code
+
+<question>Which architecture places the presentation logic in a browser and application services on a remote host?
+<variant>Standalone batch processing
+<variant>Pure shared-memory architecture
+<variantright>Client-server architecture
+<variant>Single local procedure
+
+<question>Consider the two statements. Choose the one correct option. JSON is a markup language
+2. JSON can easily be converted into a JavaScript object
+<variant>Neither statement is correct
+<variant>Both statements are correct
+<variantright>Only the second statement is correct
+<variant>Only the first statement is correct
+
+<question>Which HTTP method requests response metadata without transferring the response content?
+<variant>PATCH
+<variant>PUT
+<variantright>HEAD
+<variant>POST
+
+<question>Which browser interface represents a web document as a tree of objects?
+<variant>WSDL
+<variant>CORBA
+<variant>UDDI
+<variantright>DOM
+
+<question>What is the purpose of an interface definition in RPC?
+<variant>Render HTML pages
+<variantright>Specify remote operations and their parameter types
+<variant>Store user passwords
+<variant>Replace the network
+
+<question>Which CORBA feature supports interoperability across programming languages?
+<variantright>Language-independent interface definitions
+<variant>A single operating system
+<variant>Mandatory use of Java
+<variant>Shared source files only
+
+<question>Which property allows a web service to be combined with other services?
+<variant>Tight coupling
+<variant>Hardware dependence
+<variant>Code duplication
+<variantright>Composability
+
+<question>What does a server stub typically do after receiving an RPC request?
+<variant>Replace the network protocol
+<variantright>Unmarshal arguments and invoke the local procedure
+<variant>Generate the client's source code
+<variant>Render the client's interface
+
+<question>What distinguishes a typical web service from a user-facing web application?
+<variantright>A web service exposes an interface for software clients
+<variant>A web service must have a graphical interface
+<variant>A web application cannot use HTTP
+<variant>A web service cannot return data
+
+<question>Which XML mechanism distinguishes names from different vocabularies in a service description?
+<variantright>Namespaces
+<variant>CSS classes
+<variant>Java packages
+<variant>HTTP cookies
+
+<question>Which pair names two SOAP binding styles?
+<variant>Client and server
+<variant>GET and POST
+<variant>HTML and CSS
+<variantright>RPC and document
+
+<question>Which interaction pattern involves a request followed by a corresponding reply?
+<variant>One-way notification
+<variantright>Request-response
+<variant>Fire-and-forget
+<variant>Broadcast without reply
+
+<question>Which SOAP element is the root of a SOAP message?
+<variant>Header
+<variant>Body
+<variant>Fault
+<variantright>Envelope
+
+<question>How can a WSDL document reuse definitions from another WSDL namespace?
+<variant>Execute
+<variant>Compile
+<variantright>Import
+<variant>Delete
+
+<question>What is the main purpose of UDDI?
+<variantright>Publish and discover service descriptions
+<variant>Encrypt SOAP messages
+<variant>Render browser interfaces
+<variant>Execute business workflows
+
+<question>Which UDDI structure describes technical access information for a service?
+<variant>HTML document
+<variant>SOAP envelope
+<variant>businessEntity
+<variantright>bindingTemplate
+
+<question>What does service binding establish?
+<variantright>The information needed to invoke a service endpoint
+<variant>The inheritance tree of all clients
+<variant>The physical size of a server
+<variant>The color of a user interface
+
+<question>Which WSDL 2.0 element groups endpoints for a service?
+<variant>operation
+<variant>types
+<variantright>service
+<variant>interface
+
+<question>Which HTTP method is defined as safe and used to retrieve a representation?
+<variant>POST
+<variant>DELETE
+<variant>PUT
+<variantright>GET
+
+<question>Which REST constraint requires each request to contain the information needed to understand it?
+<variant>Mandatory SOAP
+<variant>Shared session state
+<variantright>Statelessness
+<variant>Centralized object inheritance
+
+<question>What is content negotiation in HTTP?
+<variant>Changing the resource URI on every request
+<variantright>Selecting a representation based on client preferences and server capabilities
+<variant>Encrypting every response
+<variant>Creating a new database record
+
+<question>Which URI identifies student number 3 using a conventional plural resource collection?
+<variant>/getStudent?id=3
+<variant>/deleteStudent/3
+<variant>/students/create
+<variantright>/students/3
+
+<question>Which REST constraint permits intermediaries between clients and servers?
+<variantright>Layered system
+<variant>Mandatory remote objects
+<variant>Single physical server
+<variant>Shared client session state
+
+<question>Which HTTP method is intended for partial modification of a resource?
+<variant>HEAD
+<variant>GET
+<variant>OPTIONS
+<variantright>PATCH
+
+<question>Which approach allows an incompatible API change while retaining the old contract for existing clients?
+<variant>Disable existing clients
+<variantright>Introduce a new API version
+<variant>Change all response fields without notice
+<variant>Silently remove old endpoints
+
+<question>Which description best fits microservices architecture?
+<variantright>An application organized into independently deployable services around capabilities
+<variant>A single database table
+<variant>A user interface with no services
+<variant>A single executable with no internal modules
+
+<question>Must microservices use the same programming language?
+<variant>Yes, always
+<variantright>No, services may use different languages
+<variant>Only if they use HTTP
+<variant>Only if they are replicated
+
+<question>Which advantage follows from independent microservice deployment?
+<variant>Testing is always simpler
+<variant>All services must release together
+<variant>All network failures disappear
+<variantright>A service can be released without redeploying the entire application when contracts remain compatible
+
+<question>Where is the query parameter in /students?year=2 located?
+<variant>In the server's source code
+<variant>In the response status line
+<variantright>In the URI query string
+<variant>In a SOAP envelope
+
+<question>Which HTTP method replaces the state of a resource at a known target URI and may create it if absent?
+<variant>OPTIONS
+<variant>HEAD
+<variantright>PUT
+<variant>GET
+
+<question>What is the role of the browser in a typical web application?
+<variant>Always host the server database
+<variant>Replace all network protocols
+<variant>Compile the server operating system
+<variantright>Act as a client that presents the interface and exchanges requests with services
+
+<question>Which JSON syntax represents an array of two numbers?
+<variantright>[1, 2]
+<variant>{1, 2}
+<variant><1, 2>
+<variant>(1, 2)
+
+<question>In HTTP/1.1, which line contains the request method, target and protocol version?
+<variant>Content-Type header
+<variant>Response body
+<variantright>Request line
+<variant>Status line
+
+<question>In HTTP/1.1, which line contains the response status code?
+<variant>Request line
+<variant>Message body
+<variantright>Status line
+<variant>Host header
+
+<question>Where can JavaScript code be included in an HTML document?
+<variant>Only in a database table
+<variant>Only in an image attribute
+<variant>Only in a separate CSS file
+<variantright>Inside a script element
+
+<question>Which tool typically generates RPC stubs from an interface definition?
+<variant>CSS parser
+<variant>Web browser
+<variantright>IDL compiler
+<variant>Database index
+
+<question>What is the central CORBA mechanism that mediates object requests?
+<variant>HTML renderer
+<variantright>Object Request Broker
+<variant>Event loop only
+<variant>SQL optimizer
+
+<question>Which is a potential drawback of CORBA?
+<variant>It cannot define interfaces
+<variant>It cannot support remote calls
+<variant>It requires all clients to use the same language
+<variantright>Complex middleware configuration and implementation
+
+<question>Which SOAP element carries error information in a SOAP message?
+<variant>Header only
+<variant>Binding
+<variant>Namespace
+<variantright>Fault
+
+<question>Which SOAP transport statement is correct?
+<variant>SOAP cannot use HTTP
+<variant>SOAP requires HTTP exclusively
+<variant>SOAP requires CSS
+<variantright>SOAP can use transports other than HTTP
+
+<question>In WSDL 2.0, what does an interface describe?
+<variantright>Abstract operations offered by a service
+<variant>Database indexes
+<variant>User interface colors
+<variant>Physical processor specifications
+
+<question>What does the types section of a WSDL 2.0 document define?
+<variant>Physical endpoint addresses
+<variant>Transport protocol selection
+<variant>Business workflow execution order
+<variantright>Data type definitions used by messages
+
+<question>Which UDDI structure groups information about a particular service offered by a business?
+<variant>SOAP Body
+<variant>businessEntity
+<variantright>businessService
+<variant>HTTP status line
+
+<question>Which UDDI structure can reference a technical specification such as a WSDL description?
+<variant>businessEntity
+<variantright>tModel
+<variant>HTML element
+<variant>businessService
+
+<question>What is service orchestration?
+<variant>Assigning every service the same IP address
+<variantright>Coordinating service interactions through a defined workflow
+<variant>Replacing service contracts with source code
+<variant>Rendering a static web page
+
+<question>Which WS-BPEL construct supports conditional execution of activities?
+<variant>HTTP GET
+<variant>bindingTemplate
+<variantright>if
+<variant>SOAP Header
+
+<question>Which HTTP header describes the media type of a request body?
+<variant>User-Agent
+<variant>Accept
+<variant>Host
+<variantright>Content-Type
+
+<question>Which URI conventionally identifies the tires subcollection of car 2?
+<variant>/cars/tires/2/car
+<variantright>/cars/2/tires
+<variant>/getCar
+<variant>/cars/create
+
+<question>What does HTTP status code 201 indicate?
+<variant>The server is unavailable
+<variant>The request was unauthorized
+<variantright>A resource was created
+<variant>The resource was not found
+
+<question>Which distinction between REST and SOAP is accurate?
+<variant>REST requires SOAP envelopes
+<variantright>REST is an architectural style, while SOAP defines a messaging protocol
+<variant>REST requires WSDL
+<variant>SOAP is a programming language
+
+<question>Which HTTP status code indicates that the request content uses a media type unsupported by the server?
+<variant>204 No Content
+<variant>201 Created
+<variantright>415 Unsupported Media Type
+<variant>404 Not Found
+
+<question>A single microservice experiences much higher demand than others. What scaling approach is enabled by microservices?
+<variantright>Replicate that service independently
+<variant>Disable all other services
+<variant>Replicate every service by necessity
+<variant>Merge all services into one class
+
+<question>Why can testing microservices be challenging?
+<variant>Every service is necessarily written in the same language
+<variant>Unit tests cannot be used
+<variant>Network communication is impossible
+<variantright>Interactions and failures across service boundaries must be tested
+
+<question>A navigation system represents a road using only its length, direction, and speed limit, ignoring its color and surrounding buildings. Which design principle is demonstrated?
+<variant>Inheritance
+<variantright>Abstraction
+<variant>Coupling
+<variant>Composition
+
+<question>A Car class contains an Engine object instead of inheriting from Engine. Which design approach is used?
+<variant>Multiple inheritance
+<variant>Method overriding
+<variantright>Object composition
+<variant>Method overloading
+
+<question>A Java class contains two methods named calculate(), one accepting an integer and another accepting two integers. What is this called?
+<variantright>Method overloading
+<variant>Method overriding
+<variant>Object aggregation
+<variant>Interface inheritance
+
+<question>A subclass provides its own implementation of an inherited method with the same signature. What is this called?
+<variant>Method overloading
+<variant>Object creation
+<variant>Data abstraction
+<variantright>Method overriding
+
+<question>Which Java declaration defines a class that cannot be instantiated directly but can be extended?
+<variant>final class Vehicle
+<variantright>abstract class Vehicle
+<variant>public class Vehicle
+<variant>static class Vehicle
+
+<question>A Customer class validates an email address before storing it. What is the main benefit of this approach?
+<variant>It eliminates the need for constructors
+<variant>It increases inheritance depth
+<variantright>It helps maintain a valid object state
+<variant>It makes all attributes publicly accessible
+
+<question>Which relationship is represented by the Java declaration class Manager extends Employee?
+<variantright>Is-a relationship
+<variant>Has-a relationship
+<variant>Uses-a relationship
+<variant>Part-of relationship
+
+<question>A Java class declares a method using the static keyword. How can this method normally be called?
+<variant>Only through a subclass
+<variant>Only through an interface
+<variant>Only after creating multiple objects
+<variantright>Through the class name without creating an instance
+
+<question>What does the letter L in SOLID stand for?
+<variant>Loose Coupling Principle
+<variantright>Liskov Substitution Principle
+<variant>Logical Separation Principle
+<variant>Layered Architecture Principle
+
+<question>A Report class generates reports, sends emails, and manages database connections. Which principle is most directly violated by combining these unrelated responsibilities?
+<variant>Open/Closed Principle
+<variant>Liskov Substitution Principle
+<variantright>Single Responsibility Principle
+<variant>Interface Segregation Principle
+
+<question>A payment system requires modification of an existing conditional statement every time a new payment type is introduced. Which principle is most directly violated?
+<variantright>Open/Closed Principle
+<variant>Single Responsibility Principle
+<variant>Interface Segregation Principle
+<variant>Liskov Substitution Principle
+
+<question>A base class guarantees that a withdrawal operation succeeds when sufficient funds are available. A subclass rejects all withdrawals. Which principle is violated?
+<variant>Dependency Inversion Principle
+<variant>Open/Closed Principle
+<variant>Single Responsibility Principle
+<variantright>Liskov Substitution Principle
+
+<question>A large interface is divided into several smaller interfaces according to client needs. Which principle motivates this change?
+<variant>Single Responsibility Principle
+<variantright>Interface Segregation Principle
+<variant>Liskov Substitution Principle
+<variant>Open/Closed Principle
+
+<question>An OrderService directly creates a specific EmailSender implementation. Which change would better support the Dependency Inversion Principle?
+<variant>Make EmailSender a global variable
+<variant>Add more methods to OrderService
+<variantright>Make OrderService depend on a NotificationSender interface
+<variant>Remove the notification functionality
+
+<question>What does the Single Responsibility Principle consider a reason to change a module?
+<variantright>A change in requirements associated with its responsibility
+<variant>The number of objects created at runtime
+<variant>The number of constructors in the module
+<variant>The programming language used
+
+<question>According to the Dependency Inversion Principle, which statement about abstractions and implementation details is correct?
+<variant>Abstractions must depend on implementation details
+<variant>Abstractions and details must always depend on each other
+<variant>Implementation details must never implement interfaces
+<variantright>Implementation details should depend on abstractions
+
+<question>A developer adds a new export format by implementing an existing Exporter interface without modifying the export service. What benefit is demonstrated?
+<variant>Elimination of polymorphism
+<variantright>Extension of functionality with reduced changes to existing code
+<variant>Increased dependency on concrete implementations
+<variant>Removal of interface contracts
+
+<question>Which statement describes the relationship between SOLID principles and design patterns?
+<variant>SOLID principles replace all design patterns
+<variant>Every design pattern automatically satisfies all SOLID principles
+<variantright>Design patterns can help implement SOLID principles
+<variant>SOLID principles apply only to architectural diagrams
+
+<question>Which design pattern category includes Singleton, Factory Method, and Builder?
+<variantright>Creational
+<variant>Structural
+<variant>Behavioral
+<variant>Architectural
+
+<question>Which design pattern category includes Adapter, Decorator, and Composite?
+<variant>Creational
+<variantright>Structural
+<variant>Behavioral
+<variant>Computational
+
+<question>Which design pattern category includes Observer, Strategy, and State?
+<variant>Structural
+<variant>Creational
+<variantright>Behavioral
+<variant>Deployment
+
+<question>An application creates new objects by copying an existing configured object. Which pattern is used?
+<variant>Builder
+<variant>Singleton
+<variant>Facade
+<variantright>Prototype
+
+<question>A text editor saves the internal state of a document so that it can be restored later without exposing its implementation. Which pattern is appropriate?
+<variantright>Memento
+<variant>Adapter
+<variant>Mediator
+<variant>Bridge
+
+<question>A collection provides a way to access its elements sequentially without exposing its internal representation. Which pattern is used?
+<variant>Composite
+<variantright>Iterator
+<variant>Factory Method
+<variant>Proxy
+
+<question>A graphics application separates Shape abstractions from rendering implementations so that both can evolve independently. Which pattern is appropriate?
+<variant>Observer
+<variant>Singleton
+<variantright>Bridge
+<variant>Command
+
+<question>A game creates thousands of trees that share the same texture and model data to reduce memory consumption. Which pattern is appropriate?
+<variant>Prototype
+<variant>State
+<variant>Mediator
+<variantright>Flyweight
+
+<question>A compiler needs to add new operations to different syntax tree node types without repeatedly modifying those node classes. Which pattern is appropriate?
+<variantright>Visitor
+<variant>Singleton
+<variant>Builder
+<variant>Proxy
+
+<question>An application represents grammar rules as objects to evaluate expressions in a small language. Which pattern is used?
+<variant>Adapter
+<variantright>Interpreter
+<variant>Observer
+<variant>Facade
+
+<question>Which Proxy variant checks whether a client has permission to access the real object?
+<variant>Virtual Proxy
+<variant>Remote Proxy
+<variantright>Protection Proxy
+<variant>Composite Proxy
+
+<question>In the Observer pattern, why should an observer be able to unsubscribe from a subject?
+<variant>To prevent the subject from creating objects
+<variant>To convert the subject into a Singleton
+<variant>To remove all subject methods
+<variantright>To stop receiving future notifications
+
+<question>What is a potential disadvantage of using the Singleton pattern excessively?
+<variantright>Global shared state can make dependencies harder to test
+<variant>Objects cannot contain methods
+<variant>Interfaces become unavailable
+<variant>Every object requires multiple constructors
+
+<question>In the Command pattern, which participant performs the actual business operation requested by a command?
+<variant>Invoker
+<variantright>Receiver
+<variant>Observer
+<variant>Mediator
+
+<question>In the Builder pattern, what is the typical responsibility of the optional Director?
+<variant>To restrict the number of object instances
+<variant>To notify clients about state changes
+<variantright>To coordinate the sequence of construction steps
+<variant>To provide remote access to objects
+
+<question>A method contains hundreds of lines and performs several separate operations. Which code smell is present?
+<variant>Lazy Class
+<variantright>Long Method
+<variant>Data Clumps
+<variant>Dead Code
+
+<question>The same calculation is implemented in five different classes. Which code smell does this illustrate?
+<variant>Feature Envy
+<variant>Large Class
+<variantright>Duplicated Code
+<variant>Refused Bequest
+
+<question>A method accesses another object's data much more frequently than its own object's data. Which code smell is present?
+<variantright>Feature Envy
+<variant>Long Parameter List
+<variant>Dead Code
+<variant>Lazy Class
+
+<question>Several methods repeatedly receive the same group of parameters: street, city, and postalCode. Which code smell is illustrated?
+<variant>Message Chains
+<variant>Divergent Change
+<variant>Large Class
+<variantright>Data Clumps
+
+<question>A single business requirement change forces a developer to modify many unrelated classes. Which code smell is present?
+<variant>Primitive Obsession
+<variantright>Shotgun Surgery
+<variant>Long Method
+<variant>Lazy Class
+
+<question>A developer moves a meaningful block of code from a long method into a separate named method. Which refactoring technique is used?
+<variant>Inline Class
+<variant>Remove Parameter
+<variantright>Extract Method
+<variant>Replace Constructor
+
+<question>What should remain unchanged during behavior-preserving refactoring?
+<variantright>The externally observable behavior of the software
+<variant>The number of classes
+<variant>The names of all methods
+<variant>The internal organization of the code
+
+<question>Which UML diagram represents interactions between external actors and system functionality?
+<variant>Deployment Diagram
+<variant>Class Diagram
+<variantright>Use Case Diagram
+<variant>Package Diagram
+
+<question>In a UML use case diagram, what does an actor represent?
+<variant>An internal class attribute
+<variantright>An external role interacting with the system
+<variant>A database table
+<variant>A physical processor
+
+<question>In a UML class diagram, what does the multiplicity 0..* indicate?
+<variantright>Zero or more instances
+<variant>Exactly one instance
+<variant>At least one instance
+<variant>Exactly zero instances
+
+<question>In a UML class diagram, what does the multiplicity 1..* indicate?
+<variant>Zero or one instance
+<variant>Exactly one instance
+<variant>Zero or more instances
+<variantright>One or more instances
+
+<question>Which UML visibility symbol represents a private attribute?
+<variant>+
+<variantright>-
+<variant>#
+<variant>~
+
+<question>Which UML visibility symbol represents a protected operation?
+<variant>+
+<variant>-
+<variantright>#
+<variant>~
+
+<question>Which UML notation represents generalization between classes?
+<variantright>A solid line with a hollow triangular arrowhead
+<variant>A solid line with a filled diamond
+<variant>A dashed line with a filled diamond
+<variant>A line with a circular endpoint
+
+<question>Which UML symbol represents shared aggregation at the whole end?
+<variant>Filled triangle
+<variant>Filled circle
+<variant>Filled diamond
+<variantright>Hollow diamond
+
+<question>What does a vertical dashed lifeline represent in a UML sequence diagram?
+<variant>A database connection
+<variantright>The existence of a participant over time
+<variant>A class inheritance relationship
+<variant>A deployment dependency
+
+<question>Which UML combined fragment represents alternative interaction paths based on conditions?
+<variant>loop
+<variant>par
+<variantright>alt
+<variant>ref
+
+<question>Which UML activity diagram node is commonly represented by a diamond and selects a path based on conditions?
+<variantright>Decision node
+<variant>Initial node
+<variant>Fork node
+<variant>Final node
+
+<question>Which UML diagram is most suitable for representing the transitions of an order between Pending, Paid, Shipped, and Delivered?
+<variant>Package Diagram
+<variant>Deployment Diagram
+<variant>Object Diagram
+<variantright>State Machine Diagram
+
+<question>Which of the following is a functional requirement?
+<variant>The system must respond within two seconds
+<variantright>The system must allow users to reset their passwords
+<variant>The system must be available 99.9% of the time
+<variant>The system must support secure communication
+
+<question>Which requirement is the most measurable?
+<variant>The application should be fast
+<variant>The application should be user-friendly
+<variantright>The application must respond within two seconds for 95% of requests under the specified load
+<variant>The application should have a modern design
+
+<question>What is the purpose of acceptance criteria associated with a user story?
+<variantright>To define conditions that must be satisfied for the story to be accepted
+<variant>To specify the names of all developers
+<variant>To replace architectural documentation
+<variant>To determine the programming language
+
+<question>During a CRC card exercise, a class has responsibilities that do not belong to its main purpose. What should the design team consider?
+<variant>Removing all collaborators
+<variant>Adding unrelated responsibilities
+<variant>Making every responsibility public
+<variantright>Redistributing responsibilities among more appropriate classes
+
+<question>A requirement changes after the architectural design has been created. Which practice helps identify the affected components?
+<variant>Code duplication
+<variantright>Requirements traceability
+<variant>Random testing
+<variant>Increasing inheritance depth
+
+<question>A system maintains acceptable response times as the number of users increases by adding computing resources. Which quality attribute is demonstrated?
+<variant>Usability
+<variantright>Scalability
+<variant>Portability
+<variant>Testability
+
+<question>A service continues operating when one of its servers fails. Which quality characteristic is demonstrated?
+<variant>Modifiability
+<variant>Usability
+<variantright>Fault tolerance
+<variant>Portability
+
+<question>An application can be moved from one operating system to another with minimal changes. Which quality attribute is demonstrated?
+<variantright>Portability
+<variant>Performance
+<variant>Availability
+<variant>Confidentiality
+
+<question>Two independently developed systems exchange and correctly interpret information using a shared standard. Which quality attribute is demonstrated?
+<variant>Maintainability
+<variant>Scalability
+<variant>Reliability
+<variantright>Interoperability
+
+<question>Which quality attribute describes how easily software can be evaluated through testing?
+<variant>Availability
+<variantright>Testability
+<variant>Usability
+<variant>Portability
+
+<question>In ATAM, what is a sensitivity point?
+<variant>A component that must be removed
+<variant>A requirement that cannot be measured
+<variantright>An architectural decision or property that significantly affects a quality attribute
+<variant>A stakeholder who rejects the architecture
+
+<question>What is the purpose of a quality attribute utility tree in ATAM?
+<variantright>To organize and prioritize quality attribute scenarios
+<variant>To generate source code automatically
+<variant>To represent class inheritance
+<variant>To calculate the number of developers
+
+<question>Which architectural view focuses on concurrency, synchronization, and communication between running processes?
+<variant>Logical View
+<variant>Physical View
+<variantright>Process View
+<variant>Development View
+
+<question>Which architectural view is particularly useful to developers organizing source code into modules and subsystems?
+<variant>Physical View
+<variantright>Development View
+<variant>Process View
+<variant>Scenario View
+
+<question>What is the main benefit of documenting software architecture using multiple views?
+<variantright>Different stakeholder concerns can be addressed separately
+<variant>All diagrams become identical
+<variant>Functional requirements become unnecessary
+<variant>Implementation decisions are automatically generated
+
+<question>Which set correctly identifies the four primary views in Kruchten's 4+1 model?
+<variant>Functional, Security, Database, and Network
+<variant>Logical, Testing, Interface, and Business
+<variant>Physical, Data, Security, and Scenario
+<variantright>Logical, Process, Development, and Physical
+
+<question>Which HTTP method is intended to remove the association between a target resource and its current functionality?
+<variant>GET
+<variant>POST
+<variantright>DELETE
+<variant>HEAD
+
+<question>What does it mean that an HTTP method is idempotent?
+<variantright>Repeating the same request has the same intended effect on the server as performing it once
+<variant>The method always returns the same response body
+<variant>The method never changes server data
+<variant>The method can only be executed once
+
+<question>Which HTTP status code indicates that the requested resource was not found?
+<variant>200
+<variantright>404
+<variant>201
+<variant>500
+
+<question>Which HTTP status code indicates that a request lacks valid authentication credentials?
+<variant>403
+<variant>400
+<variant>204
+<variantright>401
+
+<question>A server successfully processes a DELETE request and returns no response content. Which HTTP status code is appropriate?
+<variant>301
+<variant>404
+<variantright>204
+<variant>500
+
+<question>What is the purpose of an ETag in HTTP?
+<variantright>To identify a particular version of a resource representation for validation
+<variant>To specify the client's programming language
+<variant>To encrypt every HTTP request
+<variant>To define the server's physical address
+
+<question>What is the main purpose of an API Gateway in a microservices architecture?
+<variant>To combine all services into a single source code file
+<variantright>To provide an entry point for client requests and route them to appropriate services
+<variant>To eliminate all communication between services
+<variant>To replace every service database
+
+<question>Which mechanism helps a microservice locate available instances of another service dynamically?
+<variant>Class inheritance
+<variant>Method overloading
+<variantright>Service discovery
+<variant>Code duplication
+
+<question>What is the purpose of the Circuit Breaker pattern in a distributed system?
+<variantright>To temporarily prevent repeated calls to a failing service
+<variant>To permanently remove every unavailable service
+<variant>To force all requests to execute synchronously
+<variant>To combine independent services into one application
+
+<question>Why might each microservice own and manage its own data?
+<variant>To guarantee that distributed transactions are always simple
+<variant>To eliminate all data consistency concerns
+<variant>To require all services to use the same database technology
+<variantright>To reduce direct dependencies on other services' data storage
+
+<question>Which technique helps developers follow a single request as it travels through multiple microservices?
+<variant>Static inheritance
+<variantright>Distributed tracing
+<variant>Method overriding
+<variant>Data normalization
+
+<question>A business transaction spans several microservices. Each service performs a local transaction, and compensating actions are used when necessary. Which pattern describes this approach?
+<variant>Singleton
+<variant>Facade
+<variantright>Saga
+<variant>Flyweight

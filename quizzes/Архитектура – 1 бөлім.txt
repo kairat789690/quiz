@@ -1,0 +1,1321 @@
+<question>When is the best time to use a design pattern? Choose two answers.
+<variant>For a problem that is unique to your program.
+<variantright>For a commonly-encountered issue.
+<variant>When fixing spaghetti code.
+<variantright>When explaining a solution to your fellow developers.
+
+<question>What is the purpose of the Singleton pattern? Select the two correct answers.
+<variant>To provide simple classes with only one method.
+<variantright>To enforce instantiation of only one object of a class.
+<variant>To enforce collaboration of a class with only one other class.
+<variantright>To provide global access to an object.
+
+<question>What does it mean to "let the subclass decide" in the Factory Method Pattern?
+<variant>The subclass will pass a parameter into a factory that determines which object is instantiated.
+<variant>The subclass decides which object to create, but calls a method that is defined in the superclass to instantiate the class.
+<variantright>The subclass defines the methods for concrete instantiation. As such, the type of object is determined by which subclass is instantiated.
+<variant>The superclass decides which specific class should be created.
+
+<question>What do we call the creation of an object, for example, with the 'new' operator in Java?
+<variant>Manifestation.
+<variant>Class creation.
+<variantright>Concrete instantiation.
+<variant>Object realization.
+
+<question>What are the advantages of the Facade pattern? Select the three correct answers.
+<variantright>The client and the subsystem are more loosely coupled.
+<variantright>The complexity of the subsystem is hidden.
+<variant>The subsystem can handle more clients.
+<variantright>The Facade class redirects requests as needed.
+
+<question>Which of these are the best applications for a Composite Pattern? Choose the three correct answers.
+<variantright>Files and folders.
+<variant>Students in a class.
+<variantright>Music in a playlist.
+<variantright>Elements in a user-interface dialog.
+
+<question>Which of these is NOT a common application of the Proxy Pattern?
+<variant>Protection proxy.
+<variant>Remote proxy.
+<variant>Virtual proxy.
+<variantright>Information proxy.
+
+<question>How does a Decorator Pattern work? Choose one.
+<variant>Expands the methods of a class with inheritance.
+<variantright>Builds a behaviour by stacking objects.
+<variant>Encapsulates a class to give it a different interface.
+<variant>Adding features to a class with a new class.
+
+<question>What are the object types that are used in the Composite Pattern? Select the two correct answers.
+<variant>Trunk.
+<variantright>Composite.
+<variant>Branch.
+<variantright>Leaf.
+
+<question>How do you enforce the creation of only one Singleton object? Select the two correct answers.
+<variantright>Write a method that can create a new Singleton object or return the existing one.
+<variant>Throw an exception if a Singleton object is already instantiated.
+<variant>Specify in the comments that only one Singleton object is to be instantiated.
+<variantright>Give the Singleton class a private constructor.
+
+<question>What is the correct situation for the use of a Chain of Responsibility pattern?
+<variant>You need a set of objects to each contribute information on responding to a request.
+<variantright>You have multiple potential handlers, but only one will deal with the request.
+<variant>You need to pass a message to multiple receivers.
+<variant>You need to delegate a set of tasks to a hierarchy of objects.
+
+<question>What is the purpose of encapsulating state in an object in the State Pattern? Choose the three that are correct.
+<variantright>It turns the context into a client of the state.
+<variantright>It removes large conditionals that are difficult to maintain.
+<variantright>It allows the current state object to decide how to achieve behaviours specific to the state of the context.
+<variant>It allows the current state to be copied from one instance to another.
+
+<question>What design principles is the Command Pattern using?
+<variant>Encapsulation, generalization, information hiding.
+<variantright>Encapsulation, generalization, loose coupling.
+<variant>Encapsulation, information hiding, loose coupling.
+<variant>Generalization, information hiding, loose coupling.
+
+<question>Which are the minimum requirements of the Observer pattern? Choose the three that are correct.
+<variantright>Update method in observers.
+<variantright>Method to notify observers.
+<variantright>Methods to add or remove observers.
+<variant>A state variable to determine if observers have been notified.
+
+<question>When are you most likely to need a Mediator pattern?
+<variant>When you want to de-couple a class that is requesting a service from one that is providing it.
+<variantright>When you are coordinating the activities of a set of related classes.
+<variant>When you have two classes with different interfaces that you must connect.
+<variant>When your class is sending a request that might be handled by one of several handlers.
+
+<question>Marlon is coding part of the software that follows a similar sequence of steps. Depending on the type of object, these steps will be implemented in slightly different ways, but their order is always the same. Which design pattern could Marlon use?
+<variantright>Template pattern.
+<variant>Mediator pattern.
+<variant>Command pattern.
+<variant>State pattern.
+
+<question>What are the important roles in the Command Pattern?
+<variant>Delegate, Command, Requester.
+<variant>Command, Queue, Receiver.
+<variantright>Command, Receiver, Invoker.
+<variant>Sender, Receiver, Invoker.
+
+<question>You have a machine performing a complex manufacturing task, with different sensors and different components of the machine represented by different classes. Which design pattern will you use to arrange the parts?
+<variant>Template.
+<variant>Command.
+<variantright>Mediator.
+<variant>Chain of Responsibility.
+
+<question>You have a security system class, and it has 3 modes: normal, lockdown, and open. Which pattern would you use to model the behaviour in these different modes?
+<variant>Observer.
+<variant>Mediator.
+<variantright>State.
+<variant>Template.
+
+<question>One of your classes represents a mailbox, while another is the owner of the mailbox. The person would like to know when new mail arrives. Which design pattern will you probably use?
+<variant>Mediator.
+<variantright>Observer.
+<variant>State.
+<variant>Command.
+
+<question>Select the two elements of the open/closed principle.
+<variantright>Closed for modification.
+<variantright>Open for extension.
+<variant>Open for modification.
+<variant>Open for maintenance.
+<variant>Closed for maintenance.
+
+<question>What is the best description of the Dependency Inversion principle?
+<variant>Client objects are dependent on a service interface that directs their requests.
+<variant>Service objects subscribe to their prospective client objects as Observers, watching for a request.
+<variantright>Client objects depend on generalizations instead of concrete objects.
+<variant>Client objects depend on an Adaptor Pattern to interface with the rest of the system.
+
+<question>How can Comments be considered a code smell?
+<variantright>Excessive commenting can be a coverup for bad code.
+<variant>When a comment is used to explain the rationale behind a design decision.
+<variant>Too many comments make the files too large to compile.
+<variant>They can’t! Comments help clarify code.
+
+<question>What is the primitive obsession code smell about?
+<variant>Code that contains many low-level objects, without using OO principles like aggregation or inheritance.
+<variantright>Overuse of primitive data types like int, long, float.
+<variant>Using many different primitive types instead of settling on a few that together capture that appropriate level of detail for your system.
+<variant>Using key-value pairs instead of abstract data types.
+
+<question>You have a class that you keep adding to. Whenever you add new functionality, it just seems like the most natural place to put it, but it is starting to become a problem! Which code smell is this?
+<variant>Long Method.
+<variantright>Large Class.
+<variant>Divergent Change.
+<variant>Speculative generality.
+
+<question>Why is it important to avoid message chains whenever possible?
+<variantright>The resulting code is usually rigid and complex.
+<variant>If an unexpected object is returned, this could easily lead to runtime errors.
+<variant>It's a workaround to get to private methods, which are important for encapsulation.
+<variant>They lower cohesion in your class.
+
+<question>Joseph was developing a class for his smartphone poker game, and decided that one day he would like to be able to change the picture on the backs of the cards, so he created a Deck superclass. Since his app does not have that feature yet, Deck has only one subclass, RegularDeck. What code smell is this?
+<variant>Divergent Change.
+<variant>Refused Bequest.
+<variantright>Speculative Generality.
+<variant>Primitive Obsession.
+
+<question>Mohsin needs to create various user objects for his University learning platform. What is the act of creating an object called?
+<variant>Class creation.
+<variantright>Concrete instantiation.
+<variant>Object realization.
+<variant>Object invocation.
+
+<question>What is the difference between the Factory Method and a Simple Factory?
+<variant>Simple factories cannot be subclassed.
+<variant>In the factory method pattern, the factory itself must be instantiated before it starts creating objects. This is usually done with a dedicated method.
+<variantright>In Factory Method, concrete instantiation is done in a designated method, where a Simple Factory creates objects for external clients.
+<variant>A simple factory instantiates only one kind of object.
+
+<question>José wants to build behaviours by stacking objects and calling their behaviours with an interface. When he makes a call on this interface, the stack of objects all perform their functions in order, and the exact combination of behaviours he needs depends what objects he stacked and in which order. Which Design Pattern best fits this need?
+<variantright>Decorator Pattern.
+<variant>Factory Method Pattern.
+<variant>Composite Pattern.
+<variant>Singleton Pattern.
+
+<question>You need to connect to a third-party library, but you think it might change later, so you want to keep the connection loosely coupled by having your object call a consistent interface. Which Design Pattern do you need?
+<variant>Facade.
+<variant>Proxy.
+<variantright>Adapter.
+<variant>Decorator.
+
+<question>Which of these design principles best describes the Proxy pattern?
+<variant>Generalization, because a proxy is a general version of the real subject.
+<variant>Separation of concerns, because the Proxy object has different concerns from the subject.
+<variant>Decomposition, because the Proxy object has different concerns than the subject.
+<variantright>Encapsulation, because the Proxy hides some of the detail of the subject.
+
+<question>Ashley has a method in her class that needs to make a request. This request could be handled by one of several handlers. Which design pattern does she need?
+<variant>Facade.
+<variant>Decorator.
+<variantright>Chain of Responsibility.
+<variant>Template.
+
+<question>Colin is designing a class for managing transactions in software for a banking machine software. Each transaction has many of the same steps, like reading the card, getting a PIN, and returning the card. Other steps are particular to the type of transaction. Which pattern does he need?
+<variantright>Template.
+<variant>State.
+<variant>MVC.
+<variant>Mediator.
+
+<question>Which of these is NOT a good use of the Command pattern?
+<variant>Building a user-interface that can be used to perform operations.
+<variantright>Sending a command to a third-party service or library.
+<variant>Supporting undo/redo queues of commands.
+<variant>Building macros, for example in an image manipulation program.
+
+<question>Which code smell may become a problem with the Mediator design pattern?
+<variantright>Large Class.
+<variant>Refused Bequest.
+<variant>Inappropriate Intimacy.
+<variant>Speculative Generality.
+
+<question>Hyun-Ji is developing a program. She wants to create a Student class that behaves differently based on if the student has not registered for classes, is partially registered, fully registered, or fully registered and paid. Which design pattern does she need?
+<variant>Mediator.
+<variant>Proxy.
+<variantright>State.
+<variant>Template Method.
+
+<question>Which of these methods is found in a typical Observer class?
+<variantright>update().
+<variant>addObserver().
+<variant>notify().
+<variant>getState().
+
+<question>In the Mediator Pattern, which pattern is often used to make sure the Mediator always receives the information it needs from its collaborators?
+<variantright>Observer.
+<variant>Template Method.
+<variant>Command.
+<variant>Chain of Responsibility.
+
+<question>In the MVC Pattern, which of these is usually made into an Observer?
+<variant>Controller.
+<variantright>View.
+<variant>Model.
+<variant>Back-End.
+
+<question>Which of these answers does NOT accurately complete the following sentence? “A class is considered closed to modification when…”
+<variant>...it is tested to be functioning properly.
+<variant>...it is proven to be stable within your system.
+<variant>...all the attributes and behaviours are encapsulated.
+<variantright>...its collaborators are fixed.
+
+<question>How does the Dependency Inversion Principle improve your software systems?
+<variantright>Client classes become dependent on high level generalizations rather than dependant on low level concrete classes.
+<variant>Dependency becomes inverted by having the system depend on the client classes.
+<variant>Client classes use an adapter to facilitate communication between itself and the rest of the system.
+<variant>Client classes become dependant on low-level concrete classes, rather than dependant on high-level generalizations.
+
+<question>Allison has a search algorithm, and she would like to try a different implementation of it in her software. She tries replacing it everywhere it is used and this is a huge task! Which design principle could Allison have used to avoid this situation?
+<variant>Composing Objects Principle.
+<variantright>Dependency Inversion.
+<variant>Principle of Least Knowledge.
+<variant>Don't Repeat Yourself.
+
+<question>Which object-oriented design principle do Long Message Chains, a code smell, usually violate?
+<variant>Separation of Concerns.
+<variant>Cohesion.
+<variant>Open/Closed Principle.
+<variantright>Principle of Least Knowledge / Law of Demeter.
+
+<question>What are the components of the MVC pattern?
+<variant>Member, Vision, Controller.
+<variant>Model, Vision, Command.
+<variant>Model, View, Command.
+<variantright>Model, View, Controller.
+
+<question>The interface segregation principle encourages you to use which of these object-oriented design principles? Choose the 2 correct answers.
+<variantright>Decomposition.
+<variant>Generalization.
+<variantright>Abstraction.
+<variant>Encapsulation.
+
+<question>Interface Segregation is a good way to avoid which code smell? Choose the best possible answer.
+<variant>Long Method.
+<variant>Divergent Change.
+<variantright>Refused Bequest.
+<variant>Switch Statements.
+
+<question>What is the correct syntax for initializing a variable named dog, of type String, with the value "BARK"?
+<variant>dog = "BARK";
+<variantright>String dog = "BARK";
+<variant>"BARK" = String dog;
+<variant>int dog = "BARK";
+
+<question>As an established Java convention, what would it mean if the name of a variable was spelled in all uppercase?
+<variant>The variable contains a string that has all capital letters.
+<variant>Nothing. There is no such convention, and such a variable is like any other.
+<variant>The variable is reserved for use by the Java environment, and you should not refer to it.
+<variantright>The variable is a constant, whose value should not change.
+
+<question>Which of these are desirable characteristics of a software design? Choose the three correct answers.
+<variant>tight coupling
+<variantright>maintainability
+<variantright>flexible
+<variantright>reusability
+
+<question>Identify two outcomes of the design process. Choose the two correct answers.
+<variant>design plan
+<variantright>technical design
+<variant>code implementation
+<variantright>conceptual design
+
+<question>You are writing out a CRC card for a bank machine component. Under which section should you put "Track Cash Remaining"?
+<variant>Risk
+<variant>Class
+<variant>Collaborator
+<variantright>Responsibility
+
+<question>Which two of these are likely to be a part of conceptual design?
+<variantright>CRC Cards
+<variant>Abstract data types
+<variant>Methods
+<variantright>Mockups
+
+<question>When during the design process are you likely to produce CRC cards the most?
+<variant>after releasing the software
+<variant>customer meetings
+<variantright>conceptual design
+<variant>technical design
+
+<question>Which of the following are examples of non-functional requirements? Choose the three correct answers.
+<variantright>security
+<variantright>availability
+<variant>purpose
+<variantright>performance
+
+<question>Select the three categories of objects generally present in object-oriented software.
+<variantright>boundary
+<variantright>control
+<variant>tool
+<variantright>entity
+
+<question>An object which is responsible for showing data to the user could be considered which category of object?
+<variant>entity
+<variant>control
+<variantright>boundary
+<variant>representation
+
+<question>You are planning a Professor class as part of your software design. Which of these will you consider a collaborator? Choose the two correct answers.
+<variant>Teach Course
+<variantright>Student
+<variant>Track Employment Status
+<variantright>Course
+
+<question>What is a requirement of this form called? "As a ____, I want to ____, so that ____".
+<variant>entity abstraction
+<variantright>user story
+<variant>key concept
+<variant>conceptual mockup
+
+<question>You are a programmer creating software for a bank machine system. Which section of a CRC card for the bank machine component will the "User" go into?
+<variant>Class
+<variantright>Collaborator
+<variant>Object
+<variant>Responsibility
+
+<question>During conceptual design, you will talk about... (Choose the three correct answers).
+<variantright>requirements
+<variant>technical diagrams
+<variantright>tradeoffs
+<variantright>mockups
+
+<question>Some of the earliest computing languages supported:
+<variant>objects and classes
+<variant>local variables
+<variant>abstract data types
+<variantright>main program and subroutines
+
+<question>What are some advantages of object-oriented programming in a language like Java? Choose the three correct answers.
+<variantright>abstract data types
+<variantright>mimic the real-world structure of the problem
+<variant>computing efficiency
+<variantright>data management
+
+<question>Which keywords allow your classes to achieve polymorphism in Java? Choose the two correct answers.
+<variantright>extends
+<variantright>implements
+<variant>interfaces
+<variant>inherits
+
+<question>Which of these terms are used to describe coupling? Choose the 3 correct answers.
+<variant>exposed
+<variant>frequency
+<variantright>degree
+<variantright>flexibility
+<variantright>ease
+
+<question>Which is the most desirable?
+<variant>low cohesion, loose coupling
+<variantright>high cohesion, loose coupling
+<variant>low cohesion, tight coupling
+<variant>high cohesion, tight coupling
+
+<question>What are some keywords you might use for information hiding in Java? Select the three correct answers.
+<variantright>protected
+<variantright>[none]
+<variant>abstract
+<variantright>private
+
+<question>What are the best ways to promote Conceptual Integrity in your software? Choose the two correct answers.
+<variantright>Regular code reviews
+<variant>Delegating development of different components to different teams
+<variantright>Planning the architecture of the system
+<variant>Good commenting
+
+<question>Information Hiding is closely related to one of the core design principles of object-oriented design. Which one?
+<variant>abstraction
+<variant>decomposition
+<variantright>encapsulation
+<variant>generalization
+
+<question>When is Model Checking conducted?
+<variant>After deployment
+<variant>During planning
+<variant>During development
+<variantright>After development
+
+<question>What are the phases of Model Checking? Choose the 3 correct answers.
+<variantright>Analysis Phase
+<variantright>Modeling Phase
+<variant>Counterexample Phase
+<variant>Model Simulation
+<variantright>Running Phase
+
+<question>During model checking, what is the name for a violation of the desired properties of the model?
+<variantright>Counterexample
+<variant>Error
+<variant>Model Gap
+<variant>Redevelopment
+
+<question>When two processes cannot run because they are waiting on the same resource, it's called…
+<variant>Transition lock
+<variantright>Deadlock
+<variant>Mutual lock
+<variant>State lock
+
+<question>Choose the three examples of inheritance used poorly.
+<variant>The subclasses inherit methods from the superclass and have their own specific, related methods.
+<variantright>A subclass inherits methods from the superclass and adds extra, new, unrelated functionality.
+<variantright>Inheritance is used to share behaviour without specializing.
+<variantright>A method in the superclass is overwritten with different behaviour by a subclass.
+
+<question>Sam identified the important attributes and behaviours of a delivery driver and put them all into a DeliveryDriver class, like "takeOrder", "deliverOrder", and "DeliveryArea." She exposed some of these to other classes. She just demonstrated an important part of object-oriented design. Which of these concepts best describes what she did?
+<variant>generalization
+<variant>decomposition
+<variant>abstraction
+<variantright>encapsulation
+
+<question>Sam decided that the DeliveryDriver class was getting too complex, so she split it up, moving its behaviour into several related classes, like DeliveryCar and DeliveryOrder. She just demonstrated which important object-oriented design principle?
+<variant>abstraction
+<variant>generalization
+<variantright>decomposition
+<variant>encapsulation
+
+<question>Sam realized that her DeliveryDriver class had some behaviour and attributes that could be shared by other classes, like BusDriver and TaxiDriver, so she made a class called Driver that these classes inherited behaviour from. Which object-oriented design principle did she use?
+<variant>abstraction
+<variantright>generalization
+<variant>decomposition
+<variant>encapsulation
+
+<question>Which is the proper way to show an abstract method in a UML class diagram?
+<variantright>anOperation()
+<variant>«anOperation()»
+<variant>abstract anOperation()
+<variant>#anOperation()
+
+<question>There are three different relationships that objects can have. Which of these best describes the relationship between a Chair and its Legs?
+<variant>association
+<variant>aggregation
+<variantright>composition
+<variant>formation
+
+<question>Which of these conceptual design techniques will help you analyze the problem space to determine classes for your object-oriented software? Choose the two correct answers.
+<variant>requirements
+<variantright>CRC
+<variantright>mockups
+<variant>tradeoffs
+
+<question>During conceptual design, once the problem is mapped into components, what are the other two critical pieces of information that you must specify for these classes or components? Choose the two correct answers.
+<variantright>collaborators
+<variant>methods
+<variant>abstract data types
+<variantright>responsibilities
+
+<question>You are writing the CRC card for a Bear component. Choose the two responsibilities.
+<variant>den
+<variantright>eat berries
+<variant>camper
+<variantright>hunger
+
+<question>You are writing the CRC card for a Bear component. Choose the three collaborators.
+<variantright>bear
+<variant>computer
+<variantright>tree
+<variant>guitar
+<variantright>den
+
+<question>You create an object that represents a user, storing important information about them such as their preferences. What kind of object is this?
+<variant>boundary
+<variantright>entity
+<variant>client
+<variant>control
+
+<question>You create an object that represents a dialog box. It creates buttons and text fields, etc., for the user to interact with, and it logs those interactions. What kind of object is this?
+<variant>interaction
+<variant>control
+<variant>display
+<variant>entity
+<variantright>boundary
+
+<question>You create an object that compares values from two different sources. It then updates the smaller value to be equal to the larger one. What kind of object is this?
+<variantright>control
+<variant>entity
+<variant>update
+<variant>repository
+
+<question>Which of these is an example of a quality tradeoff?
+<variantright>Adding security knowing it will reduce speed
+<variant>Adding preferences that allow users to switch some features on and off
+<variant>Not delivering key features so that deadlines can be met
+<variant>Limiting features knowing that they can be added later
+
+<question>What is the term for reducing a class or object to its inputs and outputs in modelling?
+<variantright>black box thinking
+<variant>filter thinking
+<variant>pipe thinking
+<variant>process thinking
+
+<question>Which one of these classes is in most need of being decomposed?
+<variantright>Store
+<variant>Order
+<variant>Student
+<variant>Book
+
+<question>Which design principle enables developers to follow the guideline D.R.Y. ("Don't Repeat Yourself")?
+<variant>encapsulation
+<variantright>generalization
+<variant>abstraction
+<variant>decomposition
+
+<question>Select the object pairing that has an association relationship:
+<variant>Book - Page
+<variantright>Hiker - Trail
+<variant>Coffee - Water
+<variant>Tree - Root
+
+<question>Select the object pairing that has an aggregation relationship:
+<variantright>Stapler - Staple
+<variant>Car - Road
+<variant>Pie - Crust
+<variant>Book - Page
+
+<question>Select the object pairing that has a composition relationship:
+<variant>Record Player - Record
+<variant>Bear - Forest
+<variant>Tea - Sugar
+<variantright>Book - Page
+
+<question>Choose the two answers that correctly complete the following sentence: "We say that a class has low cohesion if..."
+<variant>...connects to many other classes.
+<variantright>...it tries to encapsulate too many unrelated responsibilities.
+<variantright>...its purpose is unclear.
+<variant>...it does not have all the necessary parts, i.e. it is incomplete.
+
+<question>Two classes are tightly coupled. What are some ways you might be able to tell? Choose the two correct answers.
+<variant>They can easily be swapped with different implementations of the same class.
+<variant>Their interactions are limited and controlled.
+<variantright>In order to understand one class, you need to open up the other to look at the implementation.
+<variantright>They are very highly reliant on each other.
+
+<question>How can you apply the principle of Separation of Concerns in object-oriented programming?
+<variant>Split developers into teams that each deal with different parts of the software.
+<variant>Ensure classes are only concerned with their own data.
+<variant>Separate data and actions (methods) into different classes.
+<variantright>Separate objects or components according to their role in the software.
+
+<question>Which of these violates Liskov's Substitution Principle?
+<variant>the subclass adds behaviour
+<variant>the superclass is too general
+<variant>subclasses specify the abstract methods of the superclass
+<variantright>an operation in the superclass is replaced by a different operation in the subclass
+
+<question>For which of these situations would you use a sequence diagram?
+<variant>To show all of the different processes of your program.
+<variantright>To show the collaborative behaviour of objects in your program.
+<variant>To show the different modes that your program can be in.
+<variant>To show the relationship between classes.
+
+<question>What is the purpose of model checking?
+<variant>Replace all software testing
+<variantright>Verify whether a formal model satisfies specified properties
+<variant>Measure customer satisfaction
+<variant>Generate interface mockups
+
+<question>What is an abstract data type?
+<variant>a data-centric class
+<variant>variables that are assigned a type (i.e. integer, double) but does not yet have a value assigned
+<variant>a data type that cannot be used directly but must be implemented as an interface
+<variantright>a type of data defined by the developer rather than the language
+
+<question>Read the following statements. Which of them are true?
+Project managers are stakeholders in the architecture
+End users are stakeholders in the architecture
+<variant>Only the second statement is true.
+<variant>Only the first statement is true.
+<variantright>Both statements are true
+<variant>Neither statement is true
+
+<question>Which of these UML diagrams might be useful for the logical view of a system? Select the 2 correct answers.
+<variant>Deployment diagram
+<variantright>State diagram
+<variant>Sequence diagram
+<variantright>Class diagram
+
+<question>You need to show how your software elements are mapped to hardware nodes and execution environments. Which view do you need?
+<variantright>physical view
+<variant>process view
+<variant>development view
+<variant>scenario
+
+<question>What is the name for a physical result of the development process, such as an executable file?
+<variant>node
+<variantright>artifact
+<variant>package
+<variant>leaf
+
+<question>Which of these sets of keywords might be used on the lines in package diagrams?
+<variant>request, import, merge
+<variant>deploy, merge, include
+<variantright>merge, access, import
+<variant>interface, export, load
+
+<question>Which of these is NOT shown on an activity diagram?
+<variantright>interfaces
+<variant>decisions
+<variant>concurrency
+<variant>activities
+
+<question>What does the component of ‘component diagram’ refer to?
+<variant>the basic parts of the software, which it could not run without.
+<variant>an external part of the software system, like a library that must be imported.
+<variantright>an independent, encapsulated unit in the system.
+<variant>a general name for a "part" of the software system. It could be a method, variable, class, object, or grouping of any of these.
+
+<question>The "+1" in Kruchten's 4+1 View Model refers to a scenario. What is a scenario?
+<variant>one of the tools that is used to implement the software.
+<variant>an unexpected use case of the software.
+<variantright>a representation of a normal use case.
+<variant>a representation of the system-wide state
+
+<question>Identify the attribute refinements of a system's performance. Select the 2 correct answers.
+<variant>boot time
+<variantright>latency
+<variant>simplicity
+<variant>maintenance downtime
+<variantright>throughput
+
+<question>Guidelines such as "the system should be easy and intuitive to learn", "the system should minimize user errors," and "the system should make it easy for users to complete tasks" fall under which category of quality attribute?
+<variant>intuitiveness
+<variant>complexity
+<variantright>usability
+<variant>astonishment
+
+<question>Calum is leading a team of developers and would like to promote conceptual integrity. Which of these is NOT a way he could promote conceptual integrity:
+<variant>Adopt good documentation practices
+<variant>Do regular code reviews with the development team
+<variant>Establish conventions, such as structural rules or naming conventions
+<variantright>Split the development team into subteams for each component of the architecture
+
+<question>Who are the three main groups of people involved in the architecture tradeoff analysis method?
+<variantright>evaluation team, project decision makers, architecture stakeholders
+<variant>evaluation team, outsiders, project team
+<variant>clients, designers, stakeholders
+<variant>peers, outsiders, designers
+
+<question>Leon is analyzing the architecture and notices that under conditions of high numbers of users signing on at the same time, there is a potential that one of the architecturally significant requirements (ASRs) will not be met. What is this called?
+<variantright>risk scenario
+<variant>tradeoff
+<variant>non-risk scenario
+<variant>utility shortfall
+
+<question>Maddie's software team is split into two subteams working on two different components that work together. These teams share one large room and are in constant contact. According to Conway's Law, what could happen if Maddie does not physically separate the two subteams?
+<variantright>The components they produce will be very tightly coupled
+<variant>Their components will repeat code unnecessarily
+<variant>They will not leave sufficient comments, thinking that the other team already knows the relevant details
+<variant>The component interfaces will not be reusable
+
+<question>Which of these is NOT a typical advantage of developing a product line?
+<variantright>greatly reduced up-front development
+<variant>consistency over the product line
+<variant>overall cost reduction
+<variant>reducing time-to-market of later products
+
+<question>Andy is planning the development of a product line of eBook readers and he has to categorize the components that will be handled by each team. There is one product in the line which has a backlight for reading during the night. In the development process, where would you categorize this feature?
+<variant>Commonality
+<variant>Variation
+<variantright>Product-Specific
+<variant>One-Off
+
+<question>Which of these views show the functional design of the software, usually in the form of objects and the relationships between them?
+<variant>process view
+<variant>physical view
+<variantright>logical view
+<variant>development view
+
+<question>Which of these UML diagrams are likely to be part of the process view? Select two correct answers.
+<variant>State diagram
+<variantright>Activity diagram
+<variant>Class diagram
+<variantright>Sequence diagram
+
+<question>To which view would the Package Diagram belong? Remember that a package diagram shows the packages that make up a software and how they are related.
+<variant>physical view
+<variantright>development view
+<variant>process view
+<variant>logical view
+
+<question>Which of these statements about Component Diagrams is true?
+<variant>They are useful for clarifying the artifacts that will be produced from development
+<variant>They give a dynamic view of the system
+<variantright>They clarify dependency relationships
+<variant>They do not show third-party libraries
+
+<question>Which of these will you NOT find in a deployment diagram?
+<variant>execution environment
+<variantright>class
+<variant>artifact
+<variant>device
+<variant>component
+
+<question>What is an artifact?
+<variant>A part of a device that is nonetheless important to depict on the deployment diagram, like a hard-drive
+<variant>An unintended effect that the software has on the device.
+<variant>Part of the development process that is important to the developers, but not the end- users
+<variantright>A physical realization of a software component
+
+<question>Which of these are advantages of main program and subroutine architectural style? Select two correct answers.
+<variant>abstract data types are easy to define and extend
+<variant>easily mapped to all kinds of real-world problem spaces
+<variantright>efficient for computation focused problems
+<variantright>promotes function modularity and reuse
+
+<question>Select the one accurate statement about layered architecture:
+<variant>Passthrough should be avoided at all costs
+<variant>Enforcing communication only between adjacent layers and within a layer is key to good, layered architecture
+<variantright>Layered architecture is often based on layers of abstraction
+<variant>Upper layers act as service providers to lower layers
+
+<question>What is the correct term for a machine that hosts a server?
+<variant>server-tier
+<variant>Called by type: e.g. print server or media server
+<variantright>server-host
+<variant>server-machine
+
+<question>Some programs allow users to record a sequence of inputs - for example keyboard and mouse inputs - to run later. What are these called?
+<variantright>macros
+<variant>scripts
+<variant>user recorders
+<variant>input listeners
+
+<question>Data Flow Architecture is also called...
+<variant>Data Transformation Architecture
+<variant>Black Box Architecture
+<variant>Cascade Architecture
+<variantright>Pipe and Filter Architecture
+
+<question>Which of these is NOT a common component of event-driven architectures?
+<variantright>event processor
+<variant>event bus
+<variant>event generator
+<variant>event consumer
+
+<question>Which type of process control that we discussed is typically needed for complex systems?
+<variantright>MAPE-K
+<variant>Feedforward Control
+<variant>Feedforward Control + Feedback Control
+<variant>Machine Learning
+
+<question>Which of these is a drawback of n-Tier architecture?
+<variant>More hardware nodes are necessary
+<variant>Only asynchronous messaging is possible, leading to challenging development decisions
+<variantright>Every tier demands extra resources to manage the client/server relationships
+<variant>Limited in scale
+
+<question>Which of these is NOT an example of Interpreter type architecture?
+<variantright>The kernel of an operating system
+<variant>Excel formulas
+<variant>Java Virtual Machine
+<variant>Scripting and Macros
+
+<question>Which of these terms matches this definition: “The amount of time the system is operational over a set period of time?”
+<variant>interoperability
+<variantright>availability
+<variant>performance
+<variant>usability
+
+<question>Which of these quality attributes is most important from the developer's perspective?
+<variantright>flexibility
+<variant>usability
+<variant>security
+<variant>availability
+
+<question>General quality attributes like performance and security have more specific components like throughput and latency for performance. What are these called?
+<variant>sensitivity points
+<variant>architecture specifications
+<variant>architecturally significant requirements
+<variantright>attribute refinement
+
+<question>Which strategy is NOT part of delivering a high-quality system?
+<variant>Set rules for design and implementation
+<variantright>Treat all quality attributes as equally important
+<variant>Involve all stakeholders in design
+<variant>Adopt good documentation practices
+
+<question>True or False: You should focus on situations that are outside the normal execution path when building a quality attribute scenario.
+<variantright>True
+<variant>False
+
+<question>"Maintenance Downtime" is an attribute refinement of what quality attribute?
+<variant>Conceptual Integrity
+<variant>Performance
+<variant>Maintainability
+<variantright>Availability
+
+<question>Eliza is planning a product line of media boxes. Some of these will connect to traditional television lines, whereas others will only have internet media like video-streaming services. What is this type of difference between products called?
+<variant>Adaptation
+<variant>Variation
+<variantright>Extension
+<variant>Product-Specifics
+
+<question>Mozilla Firefox and other browsers have ecosystems of add-ons for their browsers that add functionality, for example by blocking ads or providing tools for online shopping. What is this style of variation called?
+<variantright>Extension
+<variant>Reference Architecture
+<variant>Replacement
+<variant>Adaptation
+
+<question>You are probably using the internet to do some of your personal banking. There is a page that shows your accounts and their balances, often called something like "Account Summary" or "Account Overview." You must click on an account to begin managing it. Which type of web page is this?
+<variant>web service
+<variantright>dynamic web page
+<variant>web app
+<variant>static web page
+
+<question>Another web page allows interacting with a spreadsheet in a browser. You can enter in values, sum them up, perform operations on them, format them, etc. What type of web page is this?
+<variant>dynamic web page
+<variant>static web page
+<variantright>web app
+<variant>web service
+
+<question>Consider the two statements. Choose the one correct option.
+1. JSON is a markup language
+2. JSON can easily be converted into a Javascript object
+<variantright>Only the second statement is correct
+<variant>Both statements are correct
+<variant>Neither statement is correct
+<variant>Only the first statement is correct
+
+<question>There is an HTTP method that allows you to send, create or update a resource, but allows the server to decide its location and identity. Which HTTP method is this?
+<variant>SEND
+<variant>PUT
+<variant>GET
+<variantright>POST
+
+<question>Which of these is often used to add dynamic content to a web page?
+<variant>HTML
+<variantright>Javascript
+<variant>CSS
+<variant>HTML DOM
+
+<question>What are the three high-level components involved in a remote procedural call?
+<variant>marshal, client, server
+<variantright>client, server, interface definition language
+<variant>IDL source code, IDL compiler, interface headers
+<variant>client stub, compiler, server stub
+
+<question>The process of establishing a connection between the client stub and server stub is called…
+<variant>interfacing
+<variant>handshaking
+<variant>marshalling
+<variantright>binding
+
+<question>What are the advantages of Common Object Request Broker Architecture (CORBA)? Choose the two correct answers.
+<variantright>It allows for object-oriented paradigms in distributed computing
+<variantright>Objects are essentially independent of their physical or virtual location.
+<variant>Dynamic binding is simple
+<variant>Method calls can be treated locally or remotely
+
+<question>Which of these are desirable characteristics of a web service? Select the three correct answers.
+<variantright>composable
+<variantright>platform-independent
+<variantright>modular
+<variant>simple
+
+<question>Which of these responsibilities does the client stub have in a middleware-based architecture that uses RPC? Choose the three correct answers.
+<variantright>Establishing a connection with the server
+<variantright>Invoking the remote procedure call over the network
+<variantright>Formatting and encoding data into standardized messages
+<variant>Invoking the server application directly
+
+<question>What is the main difference between a web service and a web application?
+<variant>Web services are mostly meant for business applications
+<variantright>Web applications are presented through a browser
+<variant>Web applications dynamically generate content
+<variant>Web services are simpler
+
+<question>What standard is used for all aspects of web service development in this module, from describing interfaces to publishing and discovering services?
+<variant>WSDL
+<variantright>XML
+<variant>UDDI
+<variant>SOAP
+
+<question>What are the two major styles of SOAP requests?
+<variantright>RPC style
+<variant>envelope
+<variant>request-response
+<variantright>document style
+
+<question>Which of these message patterns are typical of asynchronous messaging? Choose two correct answers.
+<variant>request-response
+<variantright>one-way
+<variant>solicit-response
+<variantright>notification
+
+<question>Your web browser has an add-on that is alerted when your favourite blog has a new post. Which messaging pattern is this?
+<variantright>notification
+<variant>solicit-response
+<variant>request-response
+<variant>one-way
+
+<question>An important part of a WSDL (Web Service Description Language) file is a section that describes how services are invoked. For example, this section includes the style of interaction (document or RPC), the transport protocol, and how messages are turned into XML. What is this section?
+<variantright>bindings
+<variant>services
+<variant>interfaces
+<variant>types
+
+<question>Consider the two statements. Choose the one correct option.
+1. SOAP messages can only be sent over HTTP
+2. Every SOAP message needs a header
+<variant>Only the first statement is true
+<variant>Only the second statement is true
+<variant>Both statements are true
+<variantright>Neither statement is true
+
+<question>Consider the two statements. Choose the one correct option
+1. WSDL can be used to describe non-XML based web services
+2. A WSDL document can import other WSDL documents to gain access to their specifications
+<variant>Only the first statement is true
+<variant>Only the second statement is true
+<variantright>Both statements are true
+<variant>Neither statement is true
+
+<question>UDDI covers two aspects of web service development. Which ones? Choose the two correct answers.
+<variant>composition
+<variant>security
+<variantright>publishing
+<variantright>discovery
+
+<question>The green pages of UDDI contain which data structures? Choose the two correct answers.
+<variantright>bindingTemplate
+<variant>businessService
+<variant>businessEntity
+<variantright>tModel
+
+<question>Consider the following two statements. Choose the one correct option
+1. Binding to a service is usually a run-time activity
+2. UDDI uses web services for publishing and discovering
+<variant>Only the first statement is true
+<variantright>Only the second statement is true
+<variant>Both statements are true
+<variant>Neither statement is true
+
+<question>WS-BPEL covers what aspect of web services?
+<variant>security
+<variant>publishing
+<variant>encryption
+<variantright>composition
+
+<question>Which part of a WSDL 2.0 description gives concrete information about the ports to be used for the service?
+<variantright>services
+<variant>interfaces
+<variant>portTypes
+<variant>bindings
+
+<question>REST uses several HTTP methods to communicate. Which HTTP method should not make a change to data on the server?
+<variantright>GET
+<variant>POST
+<variant>PUT
+<variant>DELETE
+
+<question>Which of these are constraints of REST architectures? Choose the three correct answers.
+<variant>Interactions rely on state
+<variantright>Uniform interface for communication
+<variantright>Clients can cache responses
+<variantright>Layered and client-server based
+
+<question>According to REST best practices, where should you specify what format the input and output messages are in?
+<variant>sub-resources in the URI
+<variantright>HTTP headers
+<variant>XML schema
+<variant>Parameters in the URI
+
+<question>Which of these are acceptable REST URIs according to best practices? Choose the two correct answers.
+<variantright>/students/
+<variantright>/students/3/
+<variant>/student/
+<variant>/getstudent/
+
+<question>Which of these is NOT used in developing RESTful web services?
+<variant>JSON
+<variant>XML
+<variant>simple text
+<variantright>SOAP
+
+<question>By convention, which HTML method is usually used to create a new resource?
+<variant>DELETE
+<variantright>POST
+<variant>PATCH
+<variant>PUT
+
+<question>What is the recommended way to not break functionality if your RESTful API is being used by many users?
+<variant>Refactor the service, keeping the API the same
+<variantright>version your API
+<variant>Describe your service with WSDL
+<variant>Subscribe your service consumers to change notifications
+
+<question>Which of these best describes microservices?
+<variantright>a variation of SOA applied on an application scale
+<variant>Web service architectures consisting of lots of small, modular services
+<variant>Replicating services and modifying them to fill other roles
+<variant>Migrating business functionality into a set of services incrementally instead of all at once
+
+<question>Consider the two statements. Choose the one correct option.
+1. Microservices must be in the same language and framework
+2. Microservices can be replicated for scaling
+<variant>Only the first statement is true
+<variantright>Only the second statement is true
+<variant>Both statements are true
+<variant>Neither statement is true
+
+<question>Which are the advantages of microservices? Choose the two correct answers.
+<variantright>Small teams can develop microservices quickly
+<variantright>Services can be scaled independently
+<variant>Performance is very good
+<variant>Testing is simple
+
+<question>How can you pass parameters in a REST call?
+<variant>In XML
+<variant>In the SOAP header
+<variant>In the HTTP header
+<variantright>In the URL
+
+<question>Consider the following two statements about RESTful web services. Choose the one correct option
+1. Requests can be sent in simple text
+2. PUT is usually used to create new resource
+<variantright>Only the first statement is true
+<variant>Only the second statement is true
+<variant>Both statements are true
+<variant>Neither statement is true
+
+<question>Marlon is creating a web page. It's a simple page, which has a list of his current projects, a short bio about himself, and some GIF images of some of those same projects that he uploaded to the server himself. What type of web page is this?
+<variant>dynamic web page
+<variant>web app
+<variantright>static web page
+<variant>web service
+
+<question>Which of these examples is a web application?
+<variant>a website conducting a survey
+<variant>an online shopping platform
+<variant>a blog
+<variantright>online poker
+
+<question>Which of these formats can be used to express and structure content to be sent over the internet? Choose the three correct answers:
+<variantright>JSON
+<variant>Java objects.
+<variant>CSS
+<variantright>HTML
+<variantright>XML
+
+<question>What are the essential parts of an HTTP request?
+<variantright>headers
+<variantright>request-line
+<variant>a blank space
+<variant>a message body
+
+<question>Which of these are essential parts of an HTTP server response? Choose the two correct answers.
+<variant>a message body
+<variantright>status-line
+<variantright>headers
+<variant>response-line
+
+<question>Consider the following two statements about Javascript. Choose the one correct option.
+1. It can allow you to generate content within the browser
+2. A Javascript file must be sent in addition to an HTML file
+<variantright>Only the first statement is true
+<variant>Only the second statement is true
+<variant>Both statements are true
+<variant>Neither statement is true
+
+<question>What is the term for the action that converts the parameters into a standardized message on the client side?
+<variant>invocation
+<variant>binding
+<variantright>marshalling
+<variant>blocking
+
+<question>Consider the following two statements about middleware and RPC. Choose the one correct option.
+1. RPC (Remote Procedure Call) is a form of middleware
+2. The IDL (Interface Definition Language) is responsible for generating stubs
+<variant>Only the first statement is true
+<variant>Only the second statement is true
+<variantright>Both statements are true
+<variant>Neither statement is true
+
+<question>Which of these can be found in Common Object Request Broker Architecture (CORBA)? Choose the three correct answers.
+<variantright>object request broker
+<variantright>interface definition language
+<variant>client and server stubs
+<variantright>facilities
+
+<question>What are some disadvantages of CORBA? Choose the two correct answers.
+<variant>Dynamic binding is impossible
+<variant>Clients and servers must be implemented in the same language
+<variantright>Implementation is difficult
+<variantright>Objects are always called remotely
+
+<question>In what format are SOAP messages represented?
+<variant>HTML
+<variant>SOAP formatting is not based on any other format
+<variantright>XML
+<variant>JSON
+
+<question>Which part of a SOAP message can be included but is NOT required?
+<variantright>header
+<variant>envelope
+<variant>HTTP method
+<variant>body
+
+<question>True or False: a SOAP message must be sent over HTTP.
+<variant>True
+<variantright>False
+
+<question>Which type of description will a service requester need to bind to a web service?
+<variant>UDDI
+<variantright>WSDL
+<variant>WS-Description
+<variant>SOAP
+
+<question>Which section of WSDL 2.0 contains concrete information like physical ports and mapping interfaces to endpoints?
+<variant>portTypes
+<variantright>services
+<variant>bindings
+<variant>interfaces
+
+<question>What does the types section of a WSDL 2.0 document allow developers to do?
+<variantright>Define abstract data types
+<variant>Specify document-style or RPC-style interaction
+<variant>Specify which communications protocol is used (HTTP, SMTP…)
+<variant>Specifies the type of interaction (request-response, solicit-response…)
+
+<question>Which aspects of web services does UDDI allow you to implement? Choose the two correct answers.
+<variant>invocation
+<variantright>publication
+<variantright>discovery
+<variant>composition
+
+<question>In which section of a UDDI description will you find information like the category of business and service?
+<variantright>yellow pages
+<variant>green pages
+<variant>blue pages
+<variant>white pages
+
+<question>Under which data structure of UDDI will you find a reference to the WSDL description?
+<variant>serviceInterface
+<variant>businessService
+<variantright>tModel
+<variant>businessEntity
+
+<question>What is the difference between coordination and composition in the context of services?
+<variant>composition uses only objects
+<variantright>composition exposes a combination of services as another service
+<variant>coordination is focused on pairwise interactions
+<variant>coordination can only be done in a synchronous way
+
+<question>Consider the following two statements. Choose the one correct option.
+1. WS-BPEL only allows you to compose services out of basic services.
+2. WS-BPEL has other features such as conditional logic and the ability to store state.
+<variant>Only the first statement is true
+<variantright>Only the second statement is true
+<variant>Both statements are true
+<variant>Both statements are false
+
+<question>What does it mean that RESTful services are cacheable?
+<variantright>the client can store a version of the server's response
+<variant>the server can store the state of the interaction
+<variant>the server can queue and prioritize requests
+<variant>the service logic can be stored on the client
+
+<question>Which of these formats can be used within the invocation of a REST service? Choose the three correct answers.
+<variantright>XML
+<variantright>JSON
+<variantright>simple text
+<variant>WSDL
+
+<question>Which of these is a good name for a REST resource? In other words, which of these resource names follow best practices?
+<variant>/car/2
+<variant>/getCar/2
+<variant>/cars/2
+<variantright>/cars/2/tires
+
+<question>You received an HTTP status code 201 from the server, which means that a resource was created. In a well-designed REST service, which HTTP methods did you send to the server?
+<variant>PUT
+<variant>DELETE
+<variantright>POST
+<variant>GET
+
+<question>Which of these elements in the HTTP header of a request specifies the format of the response?
+<variantright>Accept:
+<variant>Content-Type:
+<variant>Content-Encoding:
+<variant>Host
+
+<question>What is the most important difference between WS*-style web services (which utilize SOAP, WSDL, etc.) and RESTful web services?
+<variantright>RESTful services are simpler
+<variant>They do not use the same transfer protocol
+<variant>WS* are more secure
+<variant>Their differences are very minor
+
+<question>Where are the formats of the input and output data specified, according to REST best practices?
+<variantright>In the HTTP header
+<variant>In the HTTP request in JSON format
+<variant>As parameters in the URL
+<variant>In the HTTP request in XML format
+
+<question>What are some advantages of microservices architecture? Select the two correct answers.
+<variant>No centralized management
+<variantright>Services can be developed in different languages
+<variant>Good performance
+<variantright>Scaling through replication
+
+<question>Consider the following two statements about microservices architecture. Choose the one correct option.
+1. Communication between microservices is stateless
+2. Testing microservice architecture is complex
+<variant>Only the first statement is true.
+<variant>Only the second statement is true
+<variantright>Both statements are true
+<variant>Neither statement is true
+
+<question>When is a design pattern most appropriate?
+<variantright>When addressing a recurring design problem
+<variant>When every problem is unique
+<variant>When avoiding design decisions
+<variant>When replacing all testing
+
+<question>Which statement describes the Singleton pattern?
+<variant>It adds behavior through wrappers
+<variantright>It restricts a class to one instance and provides an access point to it
+<variant>It broadcasts events to subscribers
+<variant>It creates families of related objects
+
+<question>What is the creation of an object from a class called?
+<variant>Decomposition
+<variantright>Instantiation
+<variant>Generalization
+<variant>Aggregation
+
+<question>What is the main purpose of a Facade?
+<variant>Replace every subsystem class
+<variantright>Provide a simplified interface to a subsystem
+<variant>Guarantee higher throughput
+<variant>Create a new instance for every request
+
+<question>Which structure is a natural fit for Composite?
+<variant>A flat network connection
+<variantright>A directory tree containing files and subdirectories
+<variant>A single integer counter
+<variant>A standalone password validator
+
+<question>Which Proxy variant delays creation of an expensive object until it is needed?
+<variantright>Virtual proxy
+<variant>Protection proxy
+<variant>Adapter
+<variant>Remote proxy
+
+<question>How does Decorator add responsibilities to an object?
+<variant>By replacing its interface with an incompatible one
+<variant>By modifying its source code for every new feature
+<variantright>By wrapping it in an object implementing the same component interface
+<variant>By creating a single global instance
+
+<question>Which two roles form the core of Composite?
+<variantright>Leaf and Composite
+<variant>Subject and Observer
+<variant>Invoker and Command
+<variant>Sender and Receiver
+
+<question>Which constructor visibility helps prevent external construction of a Java Singleton?
+<variantright>private
+<variant>package-private
+<variant>protected
+<variant>public
+
+<question>Which situation fits Chain of Responsibility?
+<variantright>A request can be passed along a sequence of potential handlers
+<variant>A single instance must be globally accessible
+<variant>An object must be copied
+<variant>Every subscriber must receive the same notification
+
+<question>What is a benefit of representing states as separate objects?
+<variantright>State-specific behavior can be localized in state classes
+<variant>All state transitions become impossible
+<variant>The context no longer needs any state
+<variant>Every state must share identical behavior
+
+<question>What does Command encapsulate as an object?
+<variant>A network address
+<variantright>A request to perform an operation
+<variant>A collection of unrelated interfaces
+<variant>A hierarchy of files
