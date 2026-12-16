@@ -358,6 +358,16 @@ label.tg input:checked::after{transform:translateX(22px)}
 .urow button.ok{background:var(--sky);border-color:var(--sky);color:var(--deep)}
 .urow button:hover{filter:brightness(1.1)}
 .urow button:disabled{opacity:.5}
+.last{display:block;margin-top:4px;font-size:14px;color:var(--ink);font-weight:600}
+.last i{font-style:normal;color:var(--mute);font-weight:500}
+.sc{display:inline-block;min-width:44px;text-align:center;border-radius:999px;padding:1px 9px;font-weight:800;font-size:13px;color:var(--deep);margin-right:6px}
+.sc.g{background:var(--mint)}.sc.m{background:var(--amber)}.sc.b{background:var(--pink);color:#fff}
+.hist{margin-top:8px;font-size:14px}
+.hist summary{cursor:pointer;color:var(--sky);font-weight:700;min-height:32px;display:flex;align-items:center}
+.hist ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.hist li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.hist li i{font-style:normal;color:var(--mute)}
+#aRes .urow{padding:12px 20px}
 @media(max-width:600px){.urow{flex-wrap:wrap}.urow .ub{width:100%}.urow .ub button{flex:1}.navr .ghost{padding:0 12px}.navr>.av{display:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.intro{display:none}}
@@ -488,8 +498,9 @@ Facade</pre>
 
 <section id="admin" hidden><div class="wrap narrow page">
   <button class="back" data-home>← Барлық квиздер</button>
-  <h1>Рұқсаттар</h1>
-  <p class="lead">Квиздерді кім тапсырғысы келеді, осында шығады. Рұқсат берсең, ол адамға квиздер сол сәтте ашылады.</p>
+  <h1>Адамдар мен нәтижелер</h1>
+  <p class="lead">Кім қай квизді қашан тапсырды, нәтижесі қандай, осында көрінеді. Рұқсат сұрағандар да осында шығады. Бұл бетті тек сен көресің.</p>
+  <h2>Соңғы нәтижелер <em id="aRn"></em></h2><div class="ulist" id="aRes" data-empty="Әзірге ешкім квиз тапсырмады"></div>
   <h2>Күтіп тұр <em id="aPn"></em></h2><div class="ulist" id="aPend" data-empty="Жаңа сұраныс жоқ"></div>
   <h2>Рұқсат берілген <em id="aOn"></em></h2><div class="ulist" id="aOk" data-empty="Әзірге ешкім жоқ"></div>
   <h2>Бас тартылған <em id="aNn"></em></h2><div class="ulist" id="aNo" data-empty="Әзірге ешкім жоқ"></div>
@@ -625,7 +636,7 @@ $('start').onclick=async()=>{
     let sel=p.slice(0,count),back=shuffle(p.filter(x=>weak.has(x.q))).slice(0,Math.max(1,Math.ceil(count*.3)));
     const bs=new Set(back);
     if(count<p.length){sel=sel.filter(x=>!bs.has(x)).slice(0,count-back.length);for(const b of back)sel.splice(Math.floor(Math.random()*(sel.length+1)),0,b)}
-    begin(sel,bs);
+    runKind='full';begin(sel,bs);
     if(back.length)setTimeout(()=>toast(`↻ Өткенде қате кеткен ${back.length} сұрақ қайта келді`),400);
   }catch(e){$('smsg').textContent='Сұрақтар жүктелмеді. Қайта байқап көр.'}
   $('start').disabled=false;
@@ -644,7 +655,7 @@ $('delQuiz').onclick=async()=>{
 /* ---------- play ---------- */
 const ROUND=10,TIME=20;
 let pts=0,streak=0,best=0,rScore=0,rPts=0,tmr=0,lowT=0,tEnd=0,timed=true;
-let pool=[],wrongCount=0,used=0,since=0,trig=[-1,0],redo=null;
+let runKind='full',pool=[],wrongCount=0,used=0,since=0,trig=[-1,0],redo=null;
 /* questions you got wrong are remembered per quiz and come back next time */
 const WK=()=>'weak:'+(cur&&cur.id||'');
 const weakGet=()=>{try{return JSON.parse(localStorage.getItem(WK())||'[]')}catch(e){return[]}};
@@ -794,6 +805,7 @@ function finish(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{$('arc').style.strokeDashoffset=477.5*(1-pc)}));
   $('retry').hidden=!mistakes.length;
   $('wrong').innerHTML=mistakes.length?'<h2>Қате жауаптар</h2>'+mistakes.map(m=>`<div><p>${esc(m.q.q)}</p><span class="r">Дұрысы: ${m.q.a.map(k=>esc(m.q.o[k])).join('; ')}</span><br><span class="y">Сенікі: ${m.picked.length?m.picked.map(k=>esc(m.q.o[k])).join('; '):'—'}</span></div>`).join(''):'';
+  saveResult(score,total);
   show('done');
 }
 $('opts').onclick=e=>{
@@ -806,7 +818,7 @@ $('act').onclick=()=>{if(!answered){if(picked.size)check();return}next()};
 $('rNext').onclick=next;
 $('rStop').onclick=finish;
 $('quit').onclick=finish;
-$('retry').onclick=()=>begin(shuffle(mistakes.map(m=>m.q)));
+$('retry').onclick=()=>{runKind='retry';begin(shuffle(mistakes.map(m=>m.q)))};
 $('again').onclick=()=>cur?openQuiz(cur.id):home();
 document.addEventListener('keydown',e=>{
   if($('play').hidden||e.target.tagName==='INPUT')return;
@@ -1020,7 +1032,7 @@ function navRender(){
   if(!fb){n.innerHTML='';return}
   if(!me){n.innerHTML='<button class="ghost" data-act="in">Кіру</button>';return}
   const pend=users.filter(u=>u.status==='pending').length;
-  n.innerHTML=(isOwner?`<button class="ghost req" data-act="admin">Сұраныстар${pend?`<em>${pend}</em>`:''}</button>`:'')+
+  n.innerHTML=(isOwner?`<button class="ghost req" data-act="admin">Адамдар${pend?`<em>${pend}</em>`:''}</button>`:'')+
     `${avatar(meInfo())}<button class="ghost" data-act="out">Шығу</button>`;
   document.title=(pend&&isOwner?`(${pend}) `:'')+'Квиз жасау';
 }
@@ -1032,7 +1044,7 @@ function renderGate(){
   const tag=q?`<span class="gq">${esc(q.title)}</span>`:'';
   let h;
   if(!fb||(me&&!meDoc))h=`${tag}<h1>Тексеріп жатырмыз…</h1><div class="wait"><i></i><i></i><i></i></div>`;
-  else if(!me)h=`${tag}<h1>Бұл квиз жабық</h1><p class="lead">Google аккаунтыңмен кір. Сосын квиз авторы Қайрат Тукушов рұқсат береді, рұқсат келгенде квиз осы жерде өзі ашылады.</p>
+  else if(!me)h=`${tag}<h1>Бұл квиз жабық</h1><p class="lead">Google аккаунтыңмен кір. Сосын квиз авторы Қайрат Тукушов рұқсат береді, рұқсат келгенде квиз осы жерде өзі ашылады. Квиз нәтижелерің авторға көрінеді.</p>
     <button class="go" data-g="in">Google арқылы кіру</button>
     ${inApp?'<p class="hint2">Telegram, Instagram сияқты қосымшалардың ішінде Google кіруге рұқсат бермейді. Жоғарыдағы ⋮ белгісін басып, «Браузерде ашу» таңда.</p>':''}
     ${authErr?`<p class="hint2">${esc(authErr)}</p>`:''}`;
@@ -1048,12 +1060,36 @@ function renderGate(){
 }
 $('gBody').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(g==='in')signIn();else if(g==='out'){signOut().then(()=>{if(!$('gate').hidden)renderGate()})}};
 
+/* owner: results history */
+let results=[],offRes=null;const openH=new Set();
+const ago=t=>{if(!t)return 'жаңа ғана';const m=Math.floor((Date.now()-t.toMillis())/60000);
+  if(m<1)return 'жаңа ғана';if(m<60)return m+' минут бұрын';const h=Math.floor(m/60);if(h<24)return h+' сағат бұрын';const d=Math.floor(h/24);if(d<30)return d+' күн бұрын';
+  return t.toDate().toLocaleDateString('kk-KZ')};
+const resLine=r=>{const p=r.total?Math.round(r.score/r.total*100):0;return `<span class="sc ${p>=70?'g':p>=50?'m':'b'}">${p}%</span>${esc(r.title||'')} · ${r.score}/${r.total} сұрақ · ${r.pts} ұпай${r.kind==='retry'?' · <i>қателерді қайта өту</i>':''}`};
+function histOf(uid){
+  const rs=results.filter(r=>r.uid===uid);if(!rs.length)return '<span class="last"><i>Әлі квиз тапсырған жоқ</i></span>';
+  const last=rs[0];
+  return `<span class="last">Соңғы: ${resLine(last)} · <i>${ago(last.at)}</i></span>`+
+    (rs.length>1?`<details class="hist" data-h="${esc(uid)}"${openH.has(uid)?' open':''}><summary>Барлық тарихы (${rs.length})</summary><ol>${rs.map(r=>`<li>${resLine(r)} <i>· ${ago(r.at)}</i></li>`).join('')}</ol></details>`:'');
+}
+$('admin').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('[data-h]');if(d)d.open?openH.add(d.dataset.h):openH.delete(d.dataset.h)},true);
+setInterval(()=>{if(!$('admin').hidden)renderAdmin()},60000);
+function saveResult(sc,total){
+  if(!fb||!me||!approved()||!cur||!cur.remote||!total)return;
+  const {F,db:d}=fb;
+  F.addDoc(F.collection(d,'results'),{uid:me.uid,name:me.displayName||'',email:me.email||'',photo:me.photoURL||'',quiz:cur.id,title:cur.title,score:sc,total,pts,kind:runKind,at:F.serverTimestamp()}).catch(()=>{});
+}
+
 /* owner: requests list */
 function openAdmin(){if(!isOwner)return;renderAdmin();show('admin')}
 function renderAdmin(){
   if(!$('admin')||!isOwner)return;
   const others=users.filter(u=>u.id!==me.uid&&u.role!=='owner').sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
-  const row=(u,verb,btns)=>`<div class="urow" data-u="${esc(u.id)}">${avatar(u,1)}<div class="ut"><b>${esc(u.name||'Атсыз')}</b> ${verb}<small>${esc(u.email||'')}</small></div><div class="ub">${btns}</div></div>`;
+  const row=(u,verb,btns)=>`<div class="urow" data-u="${esc(u.id)}">${avatar(u,1)}<div class="ut"><b>${esc(u.name||'Атсыз')}</b> ${verb}<small>${esc(u.email||'')}</small>${histOf(u.id)}</div><div class="ub">${btns}</div></div>`;
+  const feed=results.slice(0,15);
+  $('aRes').innerHTML=feed.map(r=>{const u=users.find(x=>x.id===r.uid)||{name:r.name,email:r.email,photo:r.photo};
+    return `<div class="urow">${avatar(u,1)}<div class="ut"><b>${esc(u.name||r.name||'Атсыз')}</b> <i style="font-style:normal;color:var(--mute)">${ago(r.at)}</i><span class="last">${resLine(r)}</span></div></div>`}).join('');
+  $('aRn').textContent=results.length?`соңғы ${feed.length}`:'';
   const P=others.filter(u=>u.status==='pending'),O=others.filter(u=>u.status==='approved'),N=others.filter(u=>u.status==='denied');
   $('aPend').innerHTML=P.map(u=>row(u,'квиздерді көргісі келеді','<button data-s="denied">Бас тарту</button><button class="ok" data-s="approved">Рұқсат беру</button>')).join('');
   $('aOk').innerHTML=O.map(u=>row(u,'','<button data-s="denied">Рұқсатты алу</button>')).join('');
@@ -1069,7 +1105,7 @@ $('admin').onclick=async e=>{
 };
 
 function watchMe(u){
-  offMe?.();offUsers?.();offMe=offUsers=null;users=[];meDoc=null;isOwner=false;
+  offMe?.();offUsers?.();offRes?.();offMe=offUsers=offRes=null;results=[];users=[];meDoc=null;isOwner=false;
   if(!u){navRender();if(!$('gate').hidden)renderGate();if(!$('admin').hidden)home();return}
   const {F,db:d}=fb,ref=F.doc(d,'users',u.uid);let asked=false;
   navRender();if(!$('gate').hidden)renderGate();
@@ -1088,6 +1124,9 @@ function watchMe(u){
         if(seenReq&&pend.some(x=>!seenReq.includes(x)))toast('Жаңа сұраныс келді');
         seenReq=pend;navRender();if(!$('admin').hidden)renderAdmin();
       });
+      offRes=F.onSnapshot(F.query(F.collection(d,'results'),F.orderBy('at','desc'),F.limit(1000)),s=>{
+        results=s.docs.map(x=>x.data());if(!$('admin').hidden)renderAdmin();
+      },()=>{});
     }
     isOwner=owner;navRender();
     if(!$('gate').hidden)renderGate();
