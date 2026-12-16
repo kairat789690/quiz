@@ -320,6 +320,9 @@ label.tg input:checked::after{transform:translateX(22px)}
 @media(max-width:600px){.navtag{display:none}.top{gap:6px}.pill{font-size:13px;padding:6px 10px}.top .ghost{padding:0 14px;min-height:44px;font-size:15px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 [hidden]{display:none!important}
+.foot{position:relative;z-index:1;border-top:1px solid rgba(143,211,255,.1);margin-top:40px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px;color:var(--mute);font-size:15px}
+.foot b{color:var(--ink)}
 /* access: nav user, gate, admin */
 .navr{display:flex;align-items:center;gap:10px}
 .navr .ghost{min-height:42px;padding:0 16px;font-size:15px}
@@ -374,9 +377,9 @@ label.tg input:checked::after{transform:translateX(22px)}
 <section id="home">
   <div class="hero"><div class="wrap">
     <div>
-      <span class="eyebrow rv" style="--d:0">Word · Excel · мәтін</span>
+      <span class="eyebrow rv" style="--d:0">✦ Авторы: Қайрат Тукушов</span>
       <h1 id="heroT">Файлды таста. Квиз дайын.</h1>
-      <p class="lead rv" style="--d:4">Квиздер жабық: Google арқылы кіріп, автордан рұқсат алған адам ғана тапсырады.</p>
+      <p class="lead rv" style="--d:4">Квиздер жабық: Google арқылы кіріп, автор Қайрат Тукушов рұқсат берген адам ғана тапсырады.</p>
       <div class="acts rv" style="--d:5"><button class="go" id="heroGo">Квиз таңдау <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       <div class="kpis rv" style="--d:6"><div><b id="kQ">0</b><span>квиз</span></div><div><b id="kN">0</b><span>сұрақ</span></div></div>
     </div>
@@ -534,6 +537,7 @@ Facade</pre>
   <div class="wrong" id="wrong"></div>
 </div></section>
 </main>
+<footer class="foot"><div class="wrap"><span>Квиздердің авторы: <b>Қайрат Тукушов</b></span><span>© 2026</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1028,15 +1032,15 @@ function renderGate(){
   const tag=q?`<span class="gq">${esc(q.title)}</span>`:'';
   let h;
   if(!fb||(me&&!meDoc))h=`${tag}<h1>Тексеріп жатырмыз…</h1><div class="wait"><i></i><i></i><i></i></div>`;
-  else if(!me)h=`${tag}<h1>Бұл квиз жабық</h1><p class="lead">Google аккаунтыңмен кір. Сосын квиз авторы рұқсат береді, рұқсат келгенде квиз осы жерде өзі ашылады.</p>
+  else if(!me)h=`${tag}<h1>Бұл квиз жабық</h1><p class="lead">Google аккаунтыңмен кір. Сосын квиз авторы Қайрат Тукушов рұқсат береді, рұқсат келгенде квиз осы жерде өзі ашылады.</p>
     <button class="go" data-g="in">Google арқылы кіру</button>
     ${inApp?'<p class="hint2">Telegram, Instagram сияқты қосымшалардың ішінде Google кіруге рұқсат бермейді. Жоғарыдағы ⋮ белгісін басып, «Браузерде ашу» таңда.</p>':''}
     ${authErr?`<p class="hint2">${esc(authErr)}</p>`:''}`;
-  else if(meDoc.status==='denied')h=`${tag}<h1>Рұқсат берілмеді</h1><p class="lead">Квиз авторы бұл аккаунтқа рұқсат бермеді.</p>
+  else if(meDoc.status==='denied')h=`${tag}<h1>Рұқсат берілмеді</h1><p class="lead">Квиз авторы Қайрат Тукушов бұл аккаунтқа рұқсат бермеді.</p>
     <div class="who">${avatar(meInfo(),1)}<div><b>${esc(me.displayName||'')}</b><small>${esc(me.email||'')}</small></div></div>
     <button class="ghost" data-g="out" style="margin-top:14px">Басқа аккаунтпен кіру</button>`;
   else if(meDoc.status==='approved'){if(q&&$('gate').hidden===false)openQuiz(q.id);else if(!$('gate').hidden)home();return}
-  else h=`${tag}<h1>Сұраныс жіберілді</h1><p class="lead">Квиз авторы рұқсат бергенде, квиз осы бетте өзі ашылады. Бетті жаппай-ақ күте бер.</p>
+  else h=`${tag}<h1>Сұраныс жіберілді</h1><p class="lead">Квиз авторы Қайрат Тукушов рұқсат бергенде, квиз осы бетте өзі ашылады. Бетті жаппай-ақ күте бер.</p>
     <div class="wait"><i></i><i></i><i></i></div>
     <div class="who">${avatar(meInfo(),1)}<div><b>${esc(me.displayName||'')}</b><small>${esc(me.email||'')}</small></div></div>
     <button class="ghost" data-g="out" style="margin-top:14px">Басқа аккаунтпен кіру</button>`;
