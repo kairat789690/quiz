@@ -301,13 +301,15 @@ label.tg input:checked::after{transform:translateX(22px)}
 #redeemBox .rcard{width:min(600px,100%)}
 #redeemBox h2{font-size:clamp(26px,3vw,36px);margin:4px 0 6px}
 .rtag{display:inline-block;background:var(--amber);color:var(--deep);font-weight:800;font-size:14px;border-radius:999px;padding:5px 14px}
-.rlist{display:grid;gap:10px;margin:18px 0;text-align:left}
-.rlist button{display:flex;gap:12px;align-items:flex-start;background:rgba(143,211,255,.1);border:1px solid rgba(143,211,255,.22);border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:700;font-size:16px;line-height:1.35;text-align:left;box-shadow:0 4px 0 rgba(4,18,34,.8);transition:transform .1s,background .2s;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
-.rlist button:hover{background:rgba(143,211,255,.18);transform:translateY(-2px)}
-.rlist button b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--amber);color:var(--deep);display:grid;place-items:center;font-size:15px}
-.rlist button span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rlist button.won b{background:var(--mint)}.rlist button.lost b{background:var(--pink);color:#fff}
-.rlist button.won,.rlist button.lost{opacity:.55;pointer-events:none}
+.rlist{display:flex;gap:clamp(12px,2vw,22px);justify-content:center;margin:24px 0 20px;flex-wrap:wrap;perspective:800px}
+.rlist button{width:clamp(92px,11vw,130px);aspect-ratio:4/5;border-radius:22px;border:0;background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 7px 0 rgba(4,18,34,.9),inset 0 0 0 2px rgba(143,211,255,.28);font-size:clamp(40px,5vw,60px);display:grid;place-items:center;transition:transform .25s var(--spring),box-shadow .2s,opacity .3s;animation:deal .55s var(--spring) both;animation-delay:calc(var(--i,0)*110ms)}
+.rlist button span{animation:bob2 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*300ms)}
+.rlist button:hover{transform:translateY(-8px) rotate(-3deg);box-shadow:0 12px 0 rgba(4,18,34,.9),inset 0 0 0 2px var(--amber)}
+.rlist button.flip{animation:flipc .65s var(--ease) forwards}
+.rlist button.gone{opacity:0;transform:scale(.8)}
+@keyframes deal{from{opacity:0;transform:translateY(40px) rotate(-12deg) scale(.7)}}
+@keyframes flipc{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0) scale(1.12);background:var(--amber);box-shadow:0 7px 0 var(--amberd)}}
+@keyframes bob2{50%{transform:translateY(-6px)}}
 .pill.redo{background:var(--amber);color:var(--deep)}
 .rs{font-size:clamp(64px,12vw,96px);font-weight:900;line-height:1;letter-spacing:-.03em}
 .rm{font-size:22px;font-weight:800;color:var(--mint);margin:8px 0 4px}
@@ -638,14 +640,14 @@ $('delQuiz').onclick=async()=>{
 /* ---------- play ---------- */
 const ROUND=10,TIME=20;
 let pts=0,streak=0,best=0,rScore=0,rPts=0,tmr=0,lowT=0,tEnd=0,timed=true;
-let rWrong=[],rDone=false,redo=null,pool=[];
+let pool=[],wrongCount=0,used=0,since=0,redo=null;
 /* questions you got wrong are remembered per quiz and come back next time */
 const WK=()=>'weak:'+(cur&&cur.id||'');
 const weakGet=()=>{try{return JSON.parse(localStorage.getItem(WK())||'[]')}catch(e){return[]}};
 const weakMark=(key,bad)=>{try{const a=weakGet().filter(x=>x!==key);if(bad)a.push(key);localStorage.setItem(WK(),JSON.stringify(a.slice(-300)))}catch(e){}};
 function begin(list,back){
   run=list.map(q=>{const idx=shuffle(q.o.map((_,k)=>k));return{q:q.q,o:idx.map(k=>q.o[k]),a:idx.map((k,p)=>q.a.includes(k)?p:-1).filter(p=>p>=0),back:!!(back&&back.has(q))}});
-  rWrong=[];rDone=false;redo=null;$('redeemBox').hidden=true;
+  pool=[];wrongCount=0;used=0;since=0;redo=null;$('redeemBox').hidden=true;
   i=0;score=0;pts=0;streak=0;best=0;rScore=0;rPts=0;mistakes=[];timed=$('timed').checked;
   $('pts').textContent='0 ұпай';$('streak').hidden=true;$('roundBox').hidden=true;
   show('play');draw();
@@ -698,7 +700,7 @@ function check(timeout){
     const praise=['Дұрыс!','Керемет!','Тамаша!','Дәл таптың!','Жарайсың!'];
     $('fb').textContent=praise[Math.floor(Math.random()*praise.length)]+(timed&&left>TIME*.7?' Жылдам!':'');
   }else{
-    mistakes.push({q,picked:[...picked]});rWrong.push(q);
+    mistakes.push({q,picked:[...picked]});pool.push({q,at:i});wrongCount++;
     if(streak>=3)toast(`${streak} сериясы үзілді`);
     streak=0;$('streak').hidden=true;
     $('fb').textContent=timeout?'Уақыт бітті! Дұрыс жауап жасылмен белгіленген.':'Қате. Дұрыс жауап жасылмен белгіленген.';
@@ -721,42 +723,45 @@ function roundBreak(){
   rScore=0;rPts=0;
 }
 function next(){
-  if(redo){redo=null;showRedeem();return}
+  if(!$('roundBox').hidden){$('roundBox').hidden=true;i++;draw();return}
+  const was=redo;redo=null;
+  const end=i+1>=run.length;
+  if(!was)since++;
+  /* every missed question comes back once in the middle of the quiz (never right after you missed it); leftovers come back at the end */
+  const ready=pool.filter(x=>end||i-x.at>=2);
+  if(ready.length&&(end||(!was&&since>=3))){since=0;openRedeem(ready);return}
+  advance();
+}
+function advance(){
   const end=i+1>=run.length,rEnd=(i+1)%ROUND===0;
-  if((end||rEnd)&&rWrong.length&&!rDone){openRedeem();return}
   if(end){finish();return}
-  if(rEnd&&$('roundBox').hidden){roundBreak();return}
-  $('roundBox').hidden=true;if(rEnd){rWrong=[];rDone=false}i++;draw();
+  if(rEnd){roundBreak();return}
+  i++;draw();
 }
-/* redemption: half of this round's mistakes come back, you choose the order */
-function openRedeem(){
-  rDone=true;if(timed)stopTimer();
-  pool=shuffle(rWrong).slice(0,Math.ceil(rWrong.length/2)).map(q=>({q,res:''}));
-  showRedeem();
-}
-function showRedeem(){
-  const left=pool.filter(x=>!x.res).length;
-  if(!left){closeRedeem();return}
-  const n=rWrong.length;
-  $('xT').textContent=pool.length===left?`${pool.length} сұрақ қайта келді`:`Тағы ${left} мүмкіндік`;
-  $('xP').textContent=pool.length===left?`Осы раундта ${n} қате кетті. Біреуін таңда, қайта оқып, дұрыс жауабын белгіле: дұрыс тапсаң, ұпайың қайтады.`:'Келесісін таңда.';
-  $('xL').innerHTML=pool.map((x,k)=>`<button style="--i:${k}" data-x="${k}" class="${x.res}"><b>${x.res==='won'?'✓':x.res==='lost'?'✗':k+1}</b><span>${esc(x.q.q)}</span></button>`).join('');
+let ready=[];
+function openRedeem(r){
+  if(timed)stopTimer();
+  ready=r;const n=Math.min(r.length,3),face=shuffle(['🎁','❓','⭐','🃏','💎','🍀']).slice(0,n);
+  $('xT').textContent='Қатені түзету мүмкіндігі!';
+  $('xP').textContent='Бір карточканы таңда: ішінде бұрын қате кеткен сұрағың жасырынып тұр. Дұрыс тапсаң, ұпайың қайтады.';
+  $('xL').innerHTML=face.map((f,k)=>`<button style="--i:${k}" data-x="${k}" aria-label="Карточка ${k+1}"><span>${f}</span></button>`).join('');
   $('redeemBox').hidden=false;
 }
-function closeRedeem(){
-  $('redeemBox').hidden=true;
-  if(i+1>=run.length)finish();else roundBreak();
-}
 $('xL').onclick=e=>{
-  const b=e.target.closest('[data-x]');if(!b)return;
-  const x=pool[+b.dataset.x];if(x.res)return;
-  redo=x.q;redo._x=x;$('redeemBox').hidden=true;draw();
+  const b=e.target.closest('[data-x]');if(!b||$('xL').dataset.busy)return;
+  $('xL').dataset.busy='1';b.classList.add('flip');
+  [...$('xL').children].forEach(c=>{if(c!==b)c.classList.add('gone')});
+  setTimeout(()=>{
+    delete $('xL').dataset.busy;
+    const x=ready[Math.floor(Math.random()*ready.length)];
+    pool.splice(pool.indexOf(x),1);used++;
+    redo=x.q;$('redeemBox').hidden=true;draw();
+  },650);
 };
-$('xSkip').onclick=()=>{pool.forEach(x=>{if(!x.res)x.res='lost'});closeRedeem()};
+$('xSkip').onclick=()=>{$('redeemBox').hidden=true;advance()};
 function checkRedo(right,timeout){
-  const x=redo._x;x.res=right?'won':'lost';
   if(right){
-    score++;rScore++;
+    score++;
     const k=mistakes.findIndex(m=>m.q===redo);if(k>=0)mistakes.splice(k,1);
     const gain=100;pts+=gain;rPts+=gain;
     const ok=$('opts').querySelector('.ok'),r=ok.getBoundingClientRect();
