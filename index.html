@@ -306,6 +306,43 @@ label.tg input:checked::after{transform:translateX(22px)}
 @media(max-width:600px){.navtag{display:none}.top{gap:6px}.pill{font-size:13px;padding:6px 10px}.top .ghost{padding:0 14px;min-height:44px;font-size:15px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 [hidden]{display:none!important}
+/* access: nav user, gate, admin */
+.navr{display:flex;align-items:center;gap:10px}
+.navr .ghost{min-height:42px;padding:0 16px;font-size:15px}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--deep);font-size:16px}
+.av.big{width:52px;height:52px;font-size:20px}
+.req{position:relative}
+.req em{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:999px;background:var(--pink);color:#fff;font:800 12px/22px "Hanken Grotesk",sans-serif;font-style:normal;text-align:center;padding:0 6px;animation:ping2 1.6s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(255,92,138,.7)}70%{box-shadow:0 0 0 10px rgba(255,92,138,0)}100%{box-shadow:0 0 0 0 rgba(255,92,138,0)}}
+.gate{text-align:center;max-width:560px;margin:0 auto}
+.gate .lock{width:84px;height:84px;border-radius:26px;background:var(--amber);box-shadow:0 7px 0 var(--amberd);display:grid;place-items:center;margin:4px auto 22px}
+.gate .lock svg{width:40px;height:40px}
+.gate .lead{margin-inline:auto}
+.gate .go{margin-top:10px}
+.gate .gq{display:inline-block;background:rgba(143,211,255,.1);border:1px solid rgba(143,211,255,.18);border-radius:999px;padding:6px 16px;font-weight:700;margin-bottom:18px}
+.gate .who{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 6px;text-align:left}
+.gate .who small{display:block;color:var(--mute)}
+.gate .hint2{margin-top:18px;font-size:14px;color:var(--amber)}
+.wait{display:inline-flex;gap:6px;margin:10px 0}
+.wait i{width:10px;height:10px;border-radius:50%;background:var(--sky);animation:bob 1.1s ease-in-out infinite}
+.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-8px);opacity:.5}}
+#admin h2{margin-top:30px;display:flex;align-items:center;gap:10px}
+#admin h2 em{font-style:normal;font-size:14px;color:var(--mute);font-weight:700}
+.ulist{border-radius:var(--r);background:rgba(15,49,87,.7);border:1px solid rgba(143,211,255,.12);overflow:hidden}
+.ulist:empty::before{content:attr(data-empty);display:block;padding:18px 20px;color:var(--mute);font-size:15px}
+.urow{display:flex;align-items:center;gap:14px;padding:16px 20px;border-top:1px solid rgba(143,211,255,.1);animation:rise .45s var(--ease) both}
+.urow:first-child{border-top:0}
+.urow .ut{flex:1}
+.urow .ut b{font-weight:800}
+.urow .ut small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.urow .ub{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.urow button{min-height:44px;border-radius:12px;padding:0 18px;font-weight:700;border:1px solid rgba(143,211,255,.25);background:transparent;color:var(--ink)}
+.urow button.ok{background:var(--sky);border-color:var(--sky);color:var(--deep)}
+.urow button:hover{filter:brightness(1.1)}
+.urow button:disabled{opacity:.5}
+@media(max-width:600px){.urow{flex-wrap:wrap}.urow .ub{width:100%}.urow .ub button{flex:1}.navr .ghost{padding:0 12px}.navr>.av{display:none}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.intro{display:none}}
 </style>
 </head>
@@ -316,7 +353,7 @@ label.tg input:checked::after{transform:translateX(22px)}
 
 <nav><div class="wrap">
   <button class="brand" data-home><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Квиз жасау</button>
-  <span class="navtag">Тіркеусіз тапсыру</span>
+  <div class="navr" id="navr"></div>
 </div></nav>
 
 <main>
@@ -325,9 +362,9 @@ label.tg input:checked::after{transform:translateX(22px)}
     <div>
       <span class="eyebrow rv" style="--d:0">Word · Excel · мәтін</span>
       <h1 id="heroT">Файлды таста. Квиз дайын.</h1>
-      <p class="lead rv" style="--d:4">Сұрақтарды сайт өзі таниды. Сілтемені жібер: ашқан адам ешкімді күтпей, бірден тапсырады.</p>
+      <p class="lead rv" style="--d:4">Квиздер жабық: Google арқылы кіріп, автордан рұқсат алған адам ғана тапсырады.</p>
       <div class="acts rv" style="--d:5"><button class="go" id="heroGo">Квиз таңдау <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-      <div class="kpis rv" style="--d:6"><div><b id="kQ">0</b><span>квиз</span></div><div><b id="kN">0</b><span>сұрақ</span></div><div><b>0</b><span>тіркелу керек емес</span></div></div>
+      <div class="kpis rv" style="--d:6"><div><b id="kQ">0</b><span>квиз</span></div><div><b id="kN">0</b><span>сұрақ</span></div></div>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="device"><div class="screen">
@@ -416,12 +453,29 @@ Facade</pre>
     </div>
     <div class="panel enter" id="shareBox" style="animation-delay:.1s">
       <h2>Сілтемемен бөліс</h2>
-      <p class="small">Осы сілтемені жібер. Ашқан адам бірден осы квизге түседі.</p>
+      <p class="small">Рұқсаты бар адам бірден осы квизге түседі. Басқалары алдымен рұқсат сұрайды.</p>
       <div class="link"><input type="text" id="link" readonly aria-label="Квиз сілтемесі"></div>
       <button class="ghost wide" id="copy" style="margin-top:12px">Сілтемені көшіру</button>
       <button class="del" id="delQuiz" hidden>Квизді өшіру</button>
     </div>
   </div>
+</div></section>
+
+<section id="gate" hidden><div class="wrap narrow page">
+  <button class="back" data-home>← Барлық квиздер</button>
+  <div class="panel enter gate">
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#061a2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+    <div id="gBody"></div>
+  </div>
+</div></section>
+
+<section id="admin" hidden><div class="wrap narrow page">
+  <button class="back" data-home>← Барлық квиздер</button>
+  <h1>Рұқсаттар</h1>
+  <p class="lead">Квиздерді кім тапсырғысы келеді, осында шығады. Рұқсат берсең, ол адамға квиздер сол сәтте ашылады.</p>
+  <h2>Күтіп тұр <em id="aPn"></em></h2><div class="ulist" id="aPend" data-empty="Жаңа сұраныс жоқ"></div>
+  <h2>Рұқсат берілген <em id="aOn"></em></h2><div class="ulist" id="aOk" data-empty="Әзірге ешкім жоқ"></div>
+  <h2>Бас тартылған <em id="aNn"></em></h2><div class="ulist" id="aNo" data-empty="Әзірге ешкім жоқ"></div>
 </div></section>
 
 <section id="play" hidden><div class="wrap narrow page">
@@ -444,7 +498,6 @@ Facade</pre>
       <div class="acts" style="justify-content:center"><button class="go" id="rNext">Келесі раунд <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="ghost" id="rStop">Осы жерде аяқтау</button></div>
     </div></div>
   </div>
-  <div class="toast" id="toast" role="status"></div>
 </div></section>
 
 <section id="done" hidden><div class="wrap narrow page">
@@ -460,6 +513,7 @@ Facade</pre>
   <div class="wrong" id="wrong"></div>
 </div></section>
 </main>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
@@ -473,7 +527,7 @@ const PART=100;
 let builtIn=[],saved=[],db=null,canEdit=false,dbState='ok';
 let cur=null,count=20,run=[],i=0,score=0,picked=new Set(),answered=false,mistakes=[],draft=null;
 
-function show(id){for(const s of ['home','create','setup','play','done'])$(s).hidden=s!==id;scrollTo(0,0)}
+function show(id){for(const s of ['home','create','setup','play','done','gate','admin'])$(s).hidden=s!==id;scrollTo(0,0)}
 const allQuizzes=()=>[...saved,...builtIn];
 
 /* ---------- home ---------- */
@@ -502,6 +556,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))home()}
 async function getQs(q){
   if(q.qs)return q.qs;
   if(q.file){await q.ready;return q.qs}
+  if(q.remote){
+    const {F,db:d}=fb;const s=await F.getDoc(F.doc(d,'quizzes',q.id));
+    q.qs=(await parseBlob('q.txt',new Blob([s.data().text]))).filter(x=>x.q&&x.o.length>=2&&x.a.length);
+    return q.qs;
+  }
   const snap=await db.collection('parts').where('quiz','==',q.id).get();
   const parts=snap.docs.map(d=>d.data()).sort((a,b)=>a.k-b.k);
   q.qs=parts.flatMap(p=>p.qs||[]);
@@ -510,6 +569,7 @@ async function getQs(q){
 function openQuiz(id){
   const q=allQuizzes().find(x=>x.id===id);
   if(!q){home();return}
+  if(q.remote&&!approved()){gate(id);return}
   cur=q;count=Math.min(10,q.n);
   history.replaceState(null,'',location.pathname+location.search+'#q-'+id);
   $('sTitle').textContent=q.title;
@@ -844,23 +904,123 @@ fetch('questions.json').then(r=>r.json()).then(d=>{
   if(!route()&&$('play').hidden&&$('create').hidden)home();
 }).catch(()=>home());
 
-/* quizzes/ folder: the owner adds .docx / .xlsx files there on GitHub */
-const fid=n=>{let h=5381;for(const ch of n)h=(h*33+ch.codePointAt(0))>>>0;return 'f'+h.toString(36)};
-fetch('quizzes/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
-  if(!list.length)return;
+/* ---------- access: Google sign-in, the owner approves each person ---------- */
+const FBCFG={apiKey:"AIzaSyBaaWFbklIU7I-l9GCTBm9lqdwBMQD6K08",authDomain:"quiziz-kairat.firebaseapp.com",projectId:"quiziz-kairat",storageBucket:"quiziz-kairat.firebasestorage.app",messagingSenderId:"867674376337",appId:"1:867674376337:web:e97090797bb646c9819730"};
+const FBV='12.6.0';
+let fb=null,me=null,meDoc=null,isOwner=false,users=[],offMe=null,offUsers=null,gateWant='',authErr='',seenReq=null;
+const approved=()=>!!(meDoc&&meDoc.status==='approved');
+const SDK=n=>import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}.js`);
+const inApp=/Telegram|Instagram|FBAN|FBAV|Line\/|WhatsApp|; wv\)/i.test(navigator.userAgent);
+const avatar=(u,big)=>u.photo?`<img class="av${big?' big':''}" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="av${big?' big':''}" style="background:var(--sky)">${esc(((u.name||u.email||'?').trim()[0]||'?').toUpperCase())}</span>`;
+const meInfo=()=>me&&{name:me.displayName||'',email:me.email||'',photo:me.photoURL||''};
+
+async function signIn(){
+  authErr='';renderGate();
+  const {A,auth}=fb,pv=new A.GoogleAuthProvider();pv.setCustomParameters({prompt:'select_account'});
+  try{await A.signInWithPopup(auth,pv)}
+  catch(e){
+    if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await A.signInWithRedirect(auth,pv);return}catch(e2){e=e2}}
+    if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')authErr='Кіру сәтсіз болды. Қайта байқап көр'+(inApp?' немесе сілтемені Chrome/Safari‑де аш.':'.');
+    renderGate();
+  }
+}
+const signOut=()=>fb.A.signOut(fb.auth);
+
+function navRender(){
+  const n=$('navr');if(!n)return;
+  if(!fb){n.innerHTML='';return}
+  if(!me){n.innerHTML='<button class="ghost" data-act="in">Кіру</button>';return}
+  const pend=users.filter(u=>u.status==='pending').length;
+  n.innerHTML=(isOwner?`<button class="ghost req" data-act="admin">Сұраныстар${pend?`<em>${pend}</em>`:''}</button>`:'')+
+    `${avatar(meInfo())}<button class="ghost" data-act="out">Шығу</button>`;
+  document.title=(pend&&isOwner?`(${pend}) `:'')+'Квиз жасау';
+}
+$('navr').onclick=e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(a==='in')signIn();else if(a==='out')signOut();else if(a==='admin')openAdmin()};
+
+function gate(id){if(id)gateWant=id;renderGate();show('gate')}
+function renderGate(){
+  const q=allQuizzes().find(x=>x.id===gateWant);
+  const tag=q?`<span class="gq">${esc(q.title)}</span>`:'';
+  let h;
+  if(!fb||(me&&!meDoc))h=`${tag}<h1>Тексеріп жатырмыз…</h1><div class="wait"><i></i><i></i><i></i></div>`;
+  else if(!me)h=`${tag}<h1>Бұл квиз жабық</h1><p class="lead">Google аккаунтыңмен кір. Сосын квиз авторы рұқсат береді, рұқсат келгенде квиз осы жерде өзі ашылады.</p>
+    <button class="go" data-g="in">Google арқылы кіру</button>
+    ${inApp?'<p class="hint2">Telegram, Instagram сияқты қосымшалардың ішінде Google кіруге рұқсат бермейді. Жоғарыдағы ⋮ белгісін басып, «Браузерде ашу» таңда.</p>':''}
+    ${authErr?`<p class="hint2">${esc(authErr)}</p>`:''}`;
+  else if(meDoc.status==='denied')h=`${tag}<h1>Рұқсат берілмеді</h1><p class="lead">Квиз авторы бұл аккаунтқа рұқсат бермеді.</p>
+    <div class="who">${avatar(meInfo(),1)}<div><b>${esc(me.displayName||'')}</b><small>${esc(me.email||'')}</small></div></div>
+    <button class="ghost" data-g="out" style="margin-top:14px">Басқа аккаунтпен кіру</button>`;
+  else if(meDoc.status==='approved'){if(q&&$('gate').hidden===false)openQuiz(q.id);else if(!$('gate').hidden)home();return}
+  else h=`${tag}<h1>Сұраныс жіберілді</h1><p class="lead">Квиз авторы рұқсат бергенде, квиз осы бетте өзі ашылады. Бетті жаппай-ақ күте бер.</p>
+    <div class="wait"><i></i><i></i><i></i></div>
+    <div class="who">${avatar(meInfo(),1)}<div><b>${esc(me.displayName||'')}</b><small>${esc(me.email||'')}</small></div></div>
+    <button class="ghost" data-g="out" style="margin-top:14px">Басқа аккаунтпен кіру</button>`;
+  $('gBody').innerHTML=h;
+}
+$('gBody').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(g==='in')signIn();else if(g==='out'){signOut().then(()=>{if(!$('gate').hidden)renderGate()})}};
+
+/* owner: requests list */
+function openAdmin(){if(!isOwner)return;renderAdmin();show('admin')}
+function renderAdmin(){
+  if(!$('admin')||!isOwner)return;
+  const others=users.filter(u=>u.id!==me.uid&&u.role!=='owner').sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+  const row=(u,verb,btns)=>`<div class="urow" data-u="${esc(u.id)}">${avatar(u,1)}<div class="ut"><b>${esc(u.name||'Атсыз')}</b> ${verb}<small>${esc(u.email||'')}</small></div><div class="ub">${btns}</div></div>`;
+  const P=others.filter(u=>u.status==='pending'),O=others.filter(u=>u.status==='approved'),N=others.filter(u=>u.status==='denied');
+  $('aPend').innerHTML=P.map(u=>row(u,'квиздерді көргісі келеді','<button data-s="denied">Бас тарту</button><button class="ok" data-s="approved">Рұқсат беру</button>')).join('');
+  $('aOk').innerHTML=O.map(u=>row(u,'','<button data-s="denied">Рұқсатты алу</button>')).join('');
+  $('aNo').innerHTML=N.map(u=>row(u,'','<button data-s="del">Тізімнен өшіру</button><button class="ok" data-s="approved">Рұқсат беру</button>')).join('');
+  $('aPn').textContent=P.length||'';$('aOn').textContent=O.length||'';$('aNn').textContent=N.length||'';
+}
+$('admin').onclick=async e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  const id=b.closest('[data-u]').dataset.u,{F,db:d}=fb,ref=F.doc(d,'users',id);
+  b.disabled=true;
+  try{if(b.dataset.s==='del')await F.deleteDoc(ref);else await F.updateDoc(ref,{status:b.dataset.s})}
+  catch(err){b.disabled=false;toast('Сақталмады, қайта байқап көр')}
+};
+
+function watchMe(u){
+  offMe?.();offUsers?.();offMe=offUsers=null;users=[];meDoc=null;isOwner=false;
+  if(!u){navRender();if(!$('gate').hidden)renderGate();if(!$('admin').hidden)home();return}
+  const {F,db:d}=fb,ref=F.doc(d,'users',u.uid);let asked=false;
+  navRender();if(!$('gate').hidden)renderGate();
+  offMe=F.onSnapshot(ref,snap=>{
+    if(!snap.exists()){
+      meDoc=null;
+      if(!asked){asked=true;F.setDoc(ref,{email:u.email||'',name:u.displayName||'',photo:u.photoURL||'',status:'pending',at:F.serverTimestamp()}).catch(()=>{})}
+      return;
+    }
+    meDoc=snap.data();
+    const owner=meDoc.role==='owner';
+    if(owner&&!isOwner){
+      offUsers=F.onSnapshot(F.collection(d,'users'),s=>{
+        users=s.docs.map(x=>({id:x.id,...x.data()}));
+        const pend=users.filter(x=>x.status==='pending').map(x=>x.id);
+        if(seenReq&&pend.some(x=>!seenReq.includes(x)))toast('Жаңа сұраныс келді');
+        seenReq=pend;navRender();if(!$('admin').hidden)renderAdmin();
+      });
+    }
+    isOwner=owner;navRender();
+    if(!$('gate').hidden)renderGate();
+  },()=>{});
+}
+
+/* boot: the quiz list is public, the questions are not */
+if(FBCFG){
   dbState='loading';
-  saved=list.map(e=>{
-    const q={id:fid(e.file),title:e.title,n:0,file:e.file};
-    q.ready=fetch('quizzes/'+encodeURIComponent(e.file)).then(r=>{if(!r.ok)throw 0;return r.blob()})
-      .then(b=>parseBlob(e.file,b)).then(qs=>{q.qs=qs.filter(x=>x.q&&x.o.length>=2&&x.a.length);q.n=q.qs.length})
-      .catch(()=>{q.qs=[];q.n=0});
-    return q;
-  });
-  Promise.all(saved.map(q=>q.ready)).then(()=>{
-    saved=saved.filter(q=>q.n>0);dbState='ok';
+  Promise.all([SDK('app'),SDK('auth'),SDK('firestore')]).then(async([{initializeApp},A,F])=>{
+    const app=initializeApp(FBCFG);
+    fb={A,F,auth:A.getAuth(app),db:F.getFirestore(app)};
+    A.getRedirectResult(fb.auth).catch(()=>{});
+    A.onAuthStateChanged(fb.auth,u=>{me=u;watchMe(u)});
+    try{
+      const c=await F.getDoc(F.doc(fb.db,'pub','catalog'));
+      saved=(c.exists()?c.data().items:[]).map(it=>({id:it.id,title:it.title,n:it.n,remote:true}));
+    }catch(e){saved=[]}
+    dbState='ok';navRender();
     if(!$('home').hidden||want){if(!route())home()}
-  });
-}).catch(()=>{});
+  }).catch(()=>{dbState='ok';home()});
+}
 }
 </script>
 </body>
