@@ -640,14 +640,14 @@ $('delQuiz').onclick=async()=>{
 /* ---------- play ---------- */
 const ROUND=10,TIME=20;
 let pts=0,streak=0,best=0,rScore=0,rPts=0,tmr=0,lowT=0,tEnd=0,timed=true;
-let pool=[],wrongCount=0,used=0,since=0,redo=null;
+let pool=[],wrongCount=0,used=0,since=0,trig=[-1,0],redo=null;
 /* questions you got wrong are remembered per quiz and come back next time */
 const WK=()=>'weak:'+(cur&&cur.id||'');
 const weakGet=()=>{try{return JSON.parse(localStorage.getItem(WK())||'[]')}catch(e){return[]}};
 const weakMark=(key,bad)=>{try{const a=weakGet().filter(x=>x!==key);if(bad)a.push(key);localStorage.setItem(WK(),JSON.stringify(a.slice(-300)))}catch(e){}};
 function begin(list,back){
   run=list.map(q=>{const idx=shuffle(q.o.map((_,k)=>k));return{q:q.q,o:idx.map(k=>q.o[k]),a:idx.map((k,p)=>q.a.includes(k)?p:-1).filter(p=>p>=0),back:!!(back&&back.has(q))}});
-  pool=[];wrongCount=0;used=0;since=0;redo=null;$('redeemBox').hidden=true;
+  pool=[];wrongCount=0;used=0;since=-1;trig=[-1,0];redo=null;$('redeemBox').hidden=true;
   i=0;score=0;pts=0;streak=0;best=0;rScore=0;rPts=0;mistakes=[];timed=$('timed').checked;
   $('pts').textContent='0 ұпай';$('streak').hidden=true;$('roundBox').hidden=true;
   show('play');draw();
@@ -725,11 +725,11 @@ function roundBreak(){
 function next(){
   if(!$('roundBox').hidden){$('roundBox').hidden=true;i++;draw();return}
   const was=redo;redo=null;
-  const end=i+1>=run.length;
-  if(!was)since++;
-  /* every missed question comes back once in the middle of the quiz (never right after you missed it); leftovers come back at the end */
-  const ready=pool.filter(x=>end||i-x.at>=2);
-  if(ready.length&&(end||(!was&&since>=3))){since=0;openRedeem(ready);return}
+  const end=i+1>=run.length,rn=Math.floor(i/ROUND);
+  /* once per round, at a random moment: up to 3 hidden cards from your mistakes, you answer one */
+  if(trig[0]!==rn)trig=[rn,1+Math.floor(Math.random()*8)];
+  const ready=pool.filter(x=>end||i-x.at>=1);
+  if(!was&&since!==rn&&ready.length&&(i%ROUND>=trig[1]||end)){since=rn;openRedeem(ready);return}
   advance();
 }
 function advance(){
