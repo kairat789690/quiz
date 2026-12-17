@@ -1112,7 +1112,9 @@ function watchMe(u){
   offMe=F.onSnapshot(ref,snap=>{
     if(!snap.exists()){
       meDoc=null;
-      if(!asked){asked=true;F.setDoc(ref,{email:u.email||'',name:u.displayName||'',photo:u.photoURL||'',status:'pending',at:F.serverTimestamp()}).catch(()=>{})}
+      /* only ask when the server itself says there is no record: a cached "missing" must never overwrite an existing one */
+      if(snap.metadata.fromCache)return;
+      if(!asked){asked=true;F.getDocFromServer(ref).then(x=>{if(!x.exists())return F.setDoc(ref,{email:u.email||'',name:u.displayName||'',photo:u.photoURL||'',status:'pending',at:F.serverTimestamp()})}).catch(()=>{})}
       return;
     }
     meDoc=snap.data();
