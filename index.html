@@ -320,7 +320,15 @@ label.tg input:checked::after{transform:translateX(22px)}
 @media(max-width:600px){.navtag{display:none}.top{gap:6px}.pill{font-size:13px;padding:6px 10px}.top .ghost{padding:0 14px;min-height:44px;font-size:15px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 [hidden]{display:none!important}
-.sect-h .back{margin:0}
+.grpback{min-height:48px;padding:0 20px 0 16px;font-size:17px;margin-right:6px;background:var(--sky);color:var(--deep);border-color:var(--sky)}
+.grpback:hover{background:#b3e1ff}
+.qz.backcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font-weight:800;font-size:18px;color:var(--sky);background:transparent;border:2px dashed rgba(143,211,255,.35);box-shadow:none;min-height:160px}
+.qz.backcard svg{width:34px;height:34px}
+.qz.backcard:hover{background:rgba(143,211,255,.08)}
+.grpback svg{width:20px;height:20px;transition:transform .2s var(--ease)}
+.grpback:hover svg{transform:translateX(-4px)}
+.sect-h:has(.grpback:not([hidden])){justify-content:flex-start;align-items:center;gap:14px}
+.sect-h:has(.grpback:not([hidden])) h2{margin:0}
 .qz.fold{background-image:linear-gradient(160deg,rgba(255,200,87,.10),transparent 60%)}
 .foot{position:relative;z-index:1;border-top:1px solid rgba(143,211,255,.1);margin-top:40px}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px;color:var(--mute);font-size:15px}
@@ -413,7 +421,7 @@ label.tg input:checked::after{transform:translateX(22px)}
   </div></div>
   <div class="marq" aria-hidden="true"><div id="marq"></div></div>
   <div class="wrap sect" id="quizSect">
-    <div class="sect-h"><h2 id="sectT">Квиздер</h2><span class="small" id="sectS">Біреуін таңда да, бірден баста</span><button class="back" id="grpBack" hidden>← Барлық квиздер</button></div>
+    <div class="sect-h"><button class="ghost grpback" id="grpBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Артқа</button><h2 id="sectT">Квиздер</h2><span class="small" id="sectS">Біреуін таңда да, бірден баста</span></div>
     <div class="list" id="quizzes"></div>
     <p class="small note" id="dbnote"></p>
   </div>
@@ -588,6 +596,7 @@ function home(){
   const nb2=x=>esc(x).replace(/-/g,'\u2011'),arrow='<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
   const cards=shown.map((q,k)=>q.fold?`<button class="qz fold" style="--i:${k+1}" data-g="${esc(q.fold)}"><span class="ico" style="background:${C[k%4]}">${esc(ini(q.fold))}</span><strong>${nb2(q.fold)}</strong><span class="part" style="--pc:${C[k%4]}">📂 ${groups[q.fold].length} бөлім</span><span class="meta"><span class="chip">${groups[q.fold].reduce((n,x)=>n+x.n,0)} сұрақ</span>${arrow}</span></button>`
     :`<button class="qz" style="--i:${k+1}" data-q="${esc(q.id)}"><span class="ico" style="background:${C[k%4]}">${grp?k+1:esc(ini(q.title))}</span>${ttl(q.title,C[k%4])}<span class="meta"><span class="chip">${q.n} сұрақ</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>`);
+  if(grp)cards.push(`<button class="qz backcard" data-back style="--i:${cards.length+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Барлық квиздерге қайту</button>`);
   if(canEdit)cards.unshift(`<button class="qz new" id="newQuiz"><span class="ico">+</span>Жаңа квиз қосу<span class="small">Word, Excel немесе мәтін</span></button>`);
   const real=qs.filter(q=>q.id!=='all');
   countUp($('kQ'),real.length);countUp($('kN'),real.reduce((n,q)=>n+q.n,0));
@@ -597,6 +606,7 @@ function home(){
 }
 $('quizzes').onclick=e=>{
   if(e.target.closest('#newQuiz')){openCreate();return}
+  if(e.target.closest('[data-back]')){grp='';home();toSect();return}
   const f=e.target.closest('[data-g]');if(f){grp=f.dataset.g;home();toSect();return}
   const b=e.target.closest('[data-q]');if(b)openQuiz(b.dataset.q);
 };
